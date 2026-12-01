@@ -195,10 +195,12 @@ html.anim .btn:hover{transform:translateY(-2px)}
 .hero .pre{margin-top:56px}
 .reel-frame{position:relative;border-radius:14px;overflow:hidden;background:#000}
 .reel-frame video{display:block;width:100%;height:100%;object-fit:cover}
-.reel .snd{position:absolute;right:16px;bottom:16px;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:500 11px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
 .reel figcaption{color:#9b9b9b;margin-top:12px}
-@media print{.reel .snd{display:none}}
-@media (max-width:640px){.reel .snd{right:10px;bottom:10px;padding:7px 12px;font-size:9px;letter-spacing:.18em}}
+.reel-frame video{cursor:pointer}
+.reel-state{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--brand);opacity:0;transition:opacity .25s;pointer-events:none}
+.reel-state::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.reel.paused .reel-state{opacity:1}
+
 </style>
 </head>
 <body>
@@ -346,7 +348,7 @@ const hero = `
   <p class="label pre">Tabela preparada para</p>
   <h1>${esc(P.cliente)}</h1>
   <p class="proj">${esc(P.projeto)}</p>
-  ${P.showreel?`<figure class="reel"><div class="reel-frame" style="aspect-ratio:${esc(P.showreel.ratio)}"><video id="reel" src="${esc(P.showreel.src)}" poster="${esc(P.showreel.poster)}" muted loop playsinline preload="auto"${/[?&]pdf\b/.test(location.search)?"":" autoplay"}></video><button class="snd" type="button" onclick="const v=document.getElementById('reel');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});}this.textContent=v.muted?'Ativar som':'Desativar som';">Ativar som</button></div><figcaption class="label">${esc(P.showreel.legenda)}</figcaption></figure>`:""}
+  ${P.showreel?`<figure class="reel"><div class="reel-frame" style="aspect-ratio:${esc(P.showreel.ratio)}"><video id="reel" src="${esc(P.showreel.src)}" poster="${esc(P.showreel.poster)}" muted loop playsinline preload="auto"${/[?&]pdf\b/.test(location.search)?"":" autoplay"}></video><span class="reel-state" aria-hidden="true"></span></div><figcaption class="label">${esc(P.showreel.legenda)}</figcaption></figure>`:""}
   <div class="meta">${P.meta.map(([k,v])=>`<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
 </div></header>`;
 
@@ -444,7 +446,14 @@ const footer = `
 
 document.getElementById("app").innerHTML = hero + projeto + escopo + prazos + invest + refs + conds + cta + footer;
 (function(){const v=document.getElementById("reel"); if(!v) return; v.muted=true; v.defaultMuted=true;
-  if(!/[?&]pdf\b/.test(location.search)){const go=()=>v.play().catch(()=>{}); go(); document.addEventListener("touchstart",go,{once:true});}})();
+  if(/[?&]pdf\b/.test(location.search)) return;
+  const fig=v.closest(".reel"); let userPaused=false, visible=true;
+  const sync=()=>{ if(visible && !userPaused){ v.play().catch(()=>{}); } else { v.pause(); } fig.classList.toggle("paused", userPaused); };
+  v.addEventListener("click",()=>{ userPaused=!userPaused; sync(); });
+  if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ visible=es[0].isIntersecting; sync(); },{threshold:0.35}).observe(v); }
+  document.addEventListener("visibilitychange",()=>{ visible=!document.hidden && visible; if(document.hidden) v.pause(); else sync(); });
+  sync(); document.addEventListener("touchstart",()=>{ if(visible&&!userPaused) v.play().catch(()=>{}); },{once:true});
+})();
 /* Palavras em destaque (PROPOSTA.destaques) */
 (function(){
   const words=(PROPOSTA.destaques||[]).filter(Boolean); if(!words.length) return;
