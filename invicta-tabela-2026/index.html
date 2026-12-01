@@ -191,6 +191,14 @@ html.anim .frame:hover video{transform:scale(1.02)}
 html.anim .btn{transition:background .3s ease,transform .3s ease}
 html.anim .btn:hover{transform:translateY(-2px)}
 .opts .opt .val{white-space:nowrap;font-size:clamp(26px,3.2vw,36px)}
+.reel{margin-top:36px;position:relative;z-index:1}
+.hero .pre{margin-top:56px}
+.reel-frame{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.reel-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.reel .snd{position:absolute;right:16px;bottom:16px;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:500 11px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.reel figcaption{color:#9b9b9b;margin-top:12px}
+@media print{.reel .snd{display:none}}
+@media (max-width:640px){.reel .snd{right:10px;bottom:10px;padding:7px 12px;font-size:9px;letter-spacing:.18em}}
 </style>
 </head>
 <body>
@@ -216,7 +224,7 @@ const PROPOSTA = {
 
   titulo: "Escolha o formato. A gente cuida do resto.",
   intro: [
-    "Esta é a nossa tabela fixa para os eventos da Invicta. Cada linha já vem com a equipe, o equipamento e a edição incluídos, para vocês saberem o valor na hora de fechar com o cliente.",
+    "Esta é a nossa tabela fixa para os eventos da Invicta. Cada linha já vem com profissional, equipamento, logística, edição e nota fiscal em um valor só, para vocês saberem o preço na hora de fechar com o cliente.",
     "Precisou de um filmmaker, de um fotógrafo ou de uma cobertura completa? É só mandar a data, o horário e o local. A gente confirma a equipe e agenda."
   ],
 
@@ -257,24 +265,24 @@ const PROPOSTA = {
     {
       titulo: "Filmmaker",
       resumo: "Captação · material bruto",
-      inclui: [["Câmeras, luz e áudio", true], ["Horizontal + vertical", true], ["Translado incluso", false]],
+      inclui: [["Câmera, luz e áudio", true], ["Translado e alimentação", true], ["Nota fiscal", false]],
       itens: [
-        { nome: "Equipe e equipamento para o que vocês precisarem",
-          desc: "Filmmaker com kit completo para gravar o evento, a entrevista ou a pauta. O material bruto é entregue organizado para a edição de vocês.",
-          tags: ["captação", "material bruto"] }
+        { nome: "Profissional, equipamento e logística em um valor só",
+          desc: "Filmmaker com câmera, luz e áudio para gravar o evento, a entrevista ou a pauta. O material bruto é entregue organizado para a edição de vocês. Se alguém da equipe tiver um imprevisto, a gente garante a substituição.",
+          tags: ["captação", "material bruto", "substituição garantida"] }
       ],
-      precos: [["Meia diária", "R$ 1.600,00", "até 4h de captação"], ["Diária cheia", "R$ 2.000,00", "até 8h de captação"], ["Drone", "+ R$ 400,00", "adicional"]]
+      precos: [["Meia diária", "R$ 1.200,00", "até 4h de captação"], ["Diária cheia", "R$ 1.600,00", "até 8h de captação"], ["Segunda câmera", "+ R$ 400,00", "horizontal e vertical ao mesmo tempo"], ["Drone", "+ R$ 400,00", "adicional"]]
     },
     {
       titulo: "Fotógrafo",
       resumo: "Fotos tratadas · entrega junto com o vídeo",
-      inclui: [["Fotos tratadas", true], ["Entrega no mesmo prazo do vídeo", true], ["Equipamento completo", false], ["Translado incluso", false]],
+      inclui: [["Fotos tratadas", true], ["Entrega no mesmo prazo do vídeo", true], ["Equipamento completo", false], ["Translado e alimentação", false]],
       itens: [
         { nome: "O evento em fotos, no mesmo dia",
-          desc: "Cobertura de palco, público, detalhes e retratos. As fotos tratadas chegam no mesmo dia e horário do vídeo, prontas para postar.",
+          desc: "Cobertura de palco, público, detalhes e retratos, no mesmo valor do filmmaker. As fotos tratadas chegam no mesmo dia e horário do vídeo, prontas para postar.",
           tags: ["eventos", "retratos", "entrega expressa"] }
       ],
-      precos: [["Meia diária", "R$ 1.500,00", "até 4h de evento"], ["Diária cheia", "R$ 2.200,00", "até 8h de evento"]]
+      precos: [["Meia diária", "R$ 1.200,00", "até 4h de evento"], ["Diária cheia", "R$ 1.600,00", "até 8h de evento"]]
     }
   ],
 
@@ -292,7 +300,7 @@ const PROPOSTA = {
       { titulo: "Evento institucional", sub: "Fala + b-roll em 2 formatos · sem drone", valor: "R$ 2.750,00", sufixo: "", det: "Com drone: <b>R$ 3.150,00</b>" },
       { titulo: "Ato público", sub: "1 vídeo vertical · sem drone", valor: "R$ 1.200,00", sufixo: "", det: "Com drone: <b>R$ 1.500,00</b>" }
     ],
-    nota: "Todos os valores incluem equipe, equipamento, translado, alimentação, edição e entrega expressa em Brasília e entorno. Precisa juntar serviços, como vídeo e fotos no mesmo evento? É só somar as linhas da tabela."
+    nota: "Todos os valores incluem profissional, equipamento, translado, alimentação, edição, entrega expressa e nota fiscal em Brasília e entorno. Precisa juntar serviços, como vídeo e fotos no mesmo evento? É só somar as linhas da tabela."
   },
 
   referencias: {
@@ -310,6 +318,7 @@ const PROPOSTA = {
     ["Direitos de uso", "Licença total do material para a Invicta e o cliente final, sem restrição de prazo ou mídia."]
   ],
   validade: "Tabela válida por 90 dias",
+  showreel: { legenda: "Showreel · Campanhas Agnus 2026", ratio: "2.39/1", src: "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4", poster: "../grupo-attos-2026599/media/demoreel-capa.jpg" },
 
   cta: {
     titulo: "Tem evento chegando? É só chamar.",
@@ -337,6 +346,7 @@ const hero = `
   <p class="label pre">Tabela preparada para</p>
   <h1>${esc(P.cliente)}</h1>
   <p class="proj">${esc(P.projeto)}</p>
+  ${P.showreel?`<figure class="reel"><div class="reel-frame" style="aspect-ratio:${esc(P.showreel.ratio)}"><video id="reel" src="${esc(P.showreel.src)}" poster="${esc(P.showreel.poster)}" muted loop playsinline preload="auto"${/[?&]pdf\b/.test(location.search)?"":" autoplay"}></video><button class="snd" type="button" onclick="const v=document.getElementById('reel');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});}this.textContent=v.muted?'Ativar som':'Desativar som';">Ativar som</button></div><figcaption class="label">${esc(P.showreel.legenda)}</figcaption></figure>`:""}
   <div class="meta">${P.meta.map(([k,v])=>`<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
 </div></header>`;
 
@@ -433,6 +443,8 @@ const footer = `
 </div></footer>`;
 
 document.getElementById("app").innerHTML = hero + projeto + escopo + prazos + invest + refs + conds + cta + footer;
+(function(){const v=document.getElementById("reel"); if(!v) return; v.muted=true; v.defaultMuted=true;
+  if(!/[?&]pdf\b/.test(location.search)){const go=()=>v.play().catch(()=>{}); go(); document.addEventListener("touchstart",go,{once:true});}})();
 /* Palavras em destaque (PROPOSTA.destaques) */
 (function(){
   const words=(PROPOSTA.destaques||[]).filter(Boolean); if(!words.length) return;
