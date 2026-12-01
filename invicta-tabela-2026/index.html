@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Tabela de serviços · Invicta · Agnus Films">
 <meta property="og:description" content="Cobertura de eventos, atos públicos, filmmaker e fotógrafo com entrega expressa.">
-<meta property="og:image" content="https://agnusfilmsco.github.io/propostas/politize-2026601/media/demoreel-eventos-capa.jpg">
+<meta property="og:image" content="https://agnusfilmsco.github.io/propostas/grupo-attos-2026599/media/demoreel-capa.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1e1e1e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@ body{font-family:var(--font);background:var(--paper);color:var(--ink);line-heigh
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .topbar .logo{width:120px;color:var(--brand)}
 .topbar .label{color:#bdb7ae}
-.hero .pre{color:var(--brand);margin-top:88px}
+.hero .pre{color:var(--brand);margin-top:72px}
 .hero h1{font-size:clamp(48px,9vw,104px);line-height:.95;font-weight:700;letter-spacing:-.035em;margin-top:18px;max-width:12ch}
 .hero .proj{font-size:clamp(18px,2.4vw,22px);color:#d9d3ca;margin-top:22px;max-width:40ch}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:1}
@@ -190,17 +190,24 @@ html.anim .frame video,html.anim .frame img{transition:transform 1.2s cubic-bezi
 html.anim .frame:hover video{transform:scale(1.02)}
 html.anim .btn{transition:background .3s ease,transform .3s ease}
 html.anim .btn:hover{transform:translateY(-2px)}
-.opts .opt .val{white-space:nowrap;font-size:clamp(26px,3.2vw,36px)}
-.reel{margin-top:36px;position:relative;z-index:1}
-.hero .pre{margin-top:56px}
+/* Diagramação: títulos equilibrados e parágrafos sem palavra sozinha na última linha */
+h1,h2,h3,h4,.proj{text-wrap:balance}
+p{text-wrap:pretty}
+.meta p,.label{text-wrap:wrap}
+.opt .val{white-space:nowrap}
+.opts:has(> .opt:nth-child(3)) .opt .val{font-size:clamp(26px,3vw,36px)}
+/* Showreel no topo: toca sozinho, pausa fora da tela, som no primeiro toque */
+.reel{margin-top:40px;position:relative;z-index:1}
 .reel-frame{position:relative;border-radius:14px;overflow:hidden;background:#000}
-.reel-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.reel-frame video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .reel figcaption{color:#9b9b9b;margin-top:12px}
-.reel-frame video{cursor:pointer}
 .reel-state{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--brand);opacity:0;transition:opacity .25s;pointer-events:none}
 .reel-state::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
 .reel.paused .reel-state{opacity:1}
-
+.reel-sound{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(10,10,10,.72);color:#fff;border-radius:999px;padding:8px 14px 8px 10px;font-size:12px;letter-spacing:.04em;pointer-events:none;transition:opacity .3s}
+.reel-sound svg{width:16px;height:16px}
+.reel.sound .reel-sound{opacity:0}
+@media (max-width:640px){.reel{margin-top:28px}.reel-sound{left:10px;bottom:10px;font-size:11px;padding:6px 12px 6px 8px}}
 </style>
 </head>
 <body>
@@ -216,7 +223,10 @@ const PROPOSTA = {
   versao: "V1",
   ano: "2026",
   cliente: "INVICTA",
-  projeto: "Tabela de serviços · cobertura de eventos, atos públicos, filmmaker e fotógrafo",
+  projeto: "Tabela de serviços para eventos,\natos públicos, filmmaker e fotógrafo",
+  rotulo: "Tabela de serviços",
+  preparada: "Tabela preparada para",
+  secoes: { projeto: "Como funciona", escopo: "Serviços e valores" },
   meta: [
     ["Para", "Invicta · agência parceira"],
     ["Valores", "Impostos já inclusos"],
@@ -224,16 +234,16 @@ const PROPOSTA = {
     ["Referência", "Tabela Invicta · V1"]
   ],
 
-  titulo: "Escolha o formato. A gente cuida do resto.",
+  titulo: "Escolha o formato.\nA gente cuida do resto.",
   intro: [
-    "Esta é a nossa tabela fixa para os eventos da Invicta. Cada linha já vem com profissional, equipamento, logística, edição e nota fiscal em um valor só, para vocês saberem o preço na hora de fechar com o cliente.",
-    "Precisou de um filmmaker, de um fotógrafo ou de uma cobertura completa? É só mandar a data, o horário e o local. A gente confirma a equipe e agenda."
+    "Esta é a tabela fixa da Agnus para os eventos da Invicta. Cada linha já inclui profissional, equipamento, logística, edição e nota fiscal em um valor só. Vocês sabem o preço na hora de fechar com o cliente.",
+    "Precisou de um filmmaker, de um fotógrafo ou de uma cobertura completa? Mande a data, o horário e o local. A gente confirma a equipe e agenda."
   ],
 
   escopo: [
     {
-      titulo: "Cobertura de evento · highlight",
-      resumo: "Até 4h de evento · 1 vídeo em 2 formatos",
+      titulo: "Cobertura de evento",
+      resumo: "Highlight · até 4h de evento · 2 formatos",
       inclui: [["Horizontal + vertical", true], ["Entrega expressa", true], ["Câmera, luz e áudio", false], ["Translado incluso", false]],
       itens: [
         { nome: "Os melhores momentos do evento",
@@ -305,14 +315,6 @@ const PROPOSTA = {
     nota: "Todos os valores incluem profissional, equipamento, translado, alimentação, edição, entrega expressa e nota fiscal em Brasília e entorno. Precisa juntar serviços, como vídeo e fotos no mesmo evento? É só somar as linhas da tabela."
   },
 
-  referencias: {
-    titulo: "O olhar que a gente leva para cada evento.",
-    texto: "Um recorte dos eventos que a Agnus registrou em 2026.",
-    videos: [
-      { legenda: "Demoreel · Eventos Agnus 2026", formato: "h", ratio: "2.35/1", src: "../politize-2026601/media/demoreel-eventos-2026.mp4", poster: "../politize-2026601/media/demoreel-eventos-capa.jpg" }
-    ]
-  },
-
   condicoes: [
     ["Como agendar", "Envie data, horário, local e o serviço da tabela. A gente confirma a equipe e o prazo de entrega."],
     ["Revisões", "1 rodada de ajuste em cada vídeo, dentro do prazo de entrega."],
@@ -320,11 +322,11 @@ const PROPOSTA = {
     ["Direitos de uso", "Licença total do material para a Invicta e o cliente final, sem restrição de prazo ou mídia."]
   ],
   validade: "Tabela válida por 90 dias",
-  showreel: { legenda: "Showreel · Campanhas Agnus 2026", ratio: "2.39/1", src: "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4", poster: "../grupo-attos-2026599/media/demoreel-capa.jpg" },
+  showreel: { legenda: "Showreel · Agnus 2026", ratio: "2.39/1", src: "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4", poster: "../grupo-attos-2026599/media/demoreel-capa.jpg" },
 
   cta: {
-    titulo: "Tem evento chegando? É só chamar.",
-    sub: "Manda a data e o serviço que a gente agenda. Enquanto isso, veja mais do nosso trabalho no Instagram.",
+    titulo: "Tem evento?\nÉ só chamar.",
+    sub: "Mande a data e o serviço da tabela que a gente agenda a equipe. Enquanto isso, veja mais do nosso trabalho no Instagram.",
     botao: "Conheça nosso Instagram",
     link: "https://www.instagram.com/agnus_films/",
     whatsapp: "",
@@ -339,29 +341,32 @@ const PROPOSTA = {
    ================================================================ */
 const LOGO = `<svg class="logo" viewBox="0 0 1920 341" fill="currentColor" role="img" aria-label="Agnus"><path d="Camada_1"/><path d="M105.25,322.76H10.25L144.72,13.03h109.32l134.48,309.73h-97.17l-22.99-56.39H126.94l-21.69,56.39ZM198.08,83.73l-44.25,113.22h88.49l-44.25-113.22Z"/><path d="M364.66,169.63c0-35.57,7.73-65.57,23.21-90.01,15.47-24.44,37.02-42.95,64.64-55.53,27.61-12.58,59.36-18.87,95.22-18.87,32.1,0,59.14,4.49,81.12,13.45,21.97,8.97,39.47,21.11,52.49,36.44,13.01,15.33,21.97,32.53,26.9,51.62l-93.7,8.68c-4.63-13.01-12.44-22.48-23.43-28.41-10.99-5.93-26.03-8.89-45.11-8.89-28.63,0-50.1,7.67-64.42,22.99-14.32,15.33-21.47,37.46-21.47,66.37,0,30.95,7.95,53.72,23.86,68.32,15.9,14.61,40.63,21.91,74.18,21.91,27.18,0,50.32-3.47,69.41-10.41v-36.01h-70.71v-65.94h156.6v143.15c-43.38,28.05-95,42.08-154.86,42.08s-109.32-13.95-143.15-41.86c-33.84-27.9-50.75-67.6-50.75-119.08Z"/><path d="M742.06,13.03h83.29l154.86,186.1V13.03h88.49v309.73h-83.29l-154.86-186.1v186.1h-88.49V13.03Z"/><path d="M1105.15,186.98V13.03h93.7v181.33c0,20.82,5.27,36.15,15.83,45.98,10.55,9.83,27.25,14.75,50.1,14.75s39.98-4.92,50.54-14.75c10.55-9.83,15.83-25.16,15.83-45.98V13.03h93.7v173.95c0,50.9-13.74,87.56-41.21,109.97-27.48,22.41-67.09,33.62-118.86,33.62s-90.95-11.2-118.43-33.62c-27.48-22.41-41.21-59.06-41.21-109.97Z"/><path d="M1665.17,233.83c0-7.23-3.19-13.08-9.54-17.57-6.37-4.48-16.78-7.73-31.23-9.76l-55.53-8.24c-42.8-6.65-73.96-17.79-93.48-33.4-19.52-15.62-29.28-37.01-29.28-64.2,0-30.07,13.67-53.5,40.99-70.27,27.33-16.77,64.99-25.16,113-25.16,88.78,0,138.52,31.09,149.23,93.27l-88.93,8.68c-4.63-12.72-11.86-21.91-21.69-27.55-9.84-5.64-23.72-8.46-41.64-8.46-19.09,0-33.77,2.32-44.03,6.94-10.27,4.63-15.4,11.28-15.4,19.95,0,7.23,2.75,12.73,8.24,16.48,5.49,3.76,15.62,6.8,30.37,9.11l67.67,10.85c40.19,6.36,69.26,17.14,87.19,32.32,17.93,15.18,26.9,36.51,26.9,63.99,0,32.97-13.31,57.84-39.91,74.61-26.61,16.77-65.79,25.16-117.56,25.16-101.8,0-156.02-36.15-162.67-108.45h91.96c5.49,28.35,29.21,42.51,71.14,42.51s64.2-10.26,64.2-30.8Z"/><path d="M1853.24,122.6c-30.21,0-54.79-24.58-54.79-54.79s24.58-54.79,54.79-54.79,54.79,24.58,54.79,54.79-24.58,54.79-54.79,54.79ZM1853.24,29.29c-21.25,0-38.53,17.28-38.53,38.53s17.28,38.53,38.53,38.53,38.53-17.28,38.53-38.53-17.28-38.53-38.53-38.53Z"/><path d="M1870.08,88.67c-3.88,3.74-9.2,5.6-15.96,5.6-7.33,0-13.23-2.42-17.7-7.27-4.47-4.85-6.7-11.27-6.7-19.26,0-7.57,2.26-13.86,6.77-18.87,4.52-5.01,10.53-7.52,18.05-7.52,6.01,0,11.04,1.7,15.11,5.11,4.07,3.41,6.31,7.73,6.74,12.98h-10.86c-.57-2.79-1.83-4.95-3.79-6.49-1.96-1.54-4.43-2.31-7.41-2.31s-5.66.86-7.77,2.59c-2.1,1.73-3.58,3.84-4.43,6.35-.85,2.51-1.28,5.25-1.28,8.23,0,5.2,1.21,9.35,3.62,12.45,2.41,3.1,5.65,4.65,9.72,4.65,6.76,0,10.62-3.78,11.56-11.35h11c-.57,6.34-2.79,11.37-6.67,15.11Z"/></svg>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* "\n" no texto vira quebra de linha: use para quebrar títulos no meio da frase, como na diagramação */
+const br = s => esc(s).replace(/\n/g,"<br>");
+const PDF = /[?&]pdf\b/.test(location.search);
 const pad = n => String(n).padStart(2,"0");
 const P = PROPOSTA;
 
 const hero = `
 <header class="hero"><div class="wrap">
-  <div class="topbar">${LOGO}<span class="label">Tabela de serviços · ${esc(P.ano)}</span></div>
-  <p class="label pre">Tabela preparada para</p>
+  <div class="topbar">${LOGO}<span class="label">${esc(P.rotulo||"Proposta comercial")} · ${esc(P.ano)}</span></div>
+  <p class="label pre">${esc(P.preparada||"Proposta preparada para")}</p>
   <h1>${esc(P.cliente)}</h1>
-  <p class="proj">${esc(P.projeto)}</p>
-  ${P.showreel?`<figure class="reel"><div class="reel-frame" style="aspect-ratio:${esc(P.showreel.ratio)}"><video id="reel" src="${esc(P.showreel.src)}" poster="${esc(P.showreel.poster)}" muted loop playsinline preload="auto"${/[?&]pdf\b/.test(location.search)?"":" autoplay"}></video><span class="reel-state" aria-hidden="true"></span></div><figcaption class="label">${esc(P.showreel.legenda)}</figcaption></figure>`:""}
+  <p class="proj">${br(P.projeto)}</p>
+  ${P.showreel?`<figure class="reel"><div class="reel-frame" style="aspect-ratio:${esc(P.showreel.ratio||"16/9")}"><video id="reel" src="${esc(P.showreel.src)}" poster="${esc(P.showreel.poster||"")}" muted loop playsinline preload="auto"${PDF?"":" autoplay"}></video><span class="reel-state" aria-hidden="true"></span>${PDF?"":`<span class="reel-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Toque para ouvir</span>`}</div>${P.showreel.legenda?`<figcaption class="label">${esc(P.showreel.legenda)}</figcaption>`:""}</figure>`:""}
   <div class="meta">${P.meta.map(([k,v])=>`<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
 </div></header>`;
 
 const projeto = `
 <section><div class="wrap lead">
-  <p class="label sec-label">Como funciona</p>
-  <h2>${esc(P.titulo)}</h2>
+  <p class="label sec-label">${esc((P.secoes||{}).projeto||"O projeto")}</p>
+  <h2>${br(P.titulo)}</h2>
   ${P.intro.map(t=>`<p>${esc(t)}</p>`).join("")}
 </div></section>`;
 
 const escopo = `
 <section><div class="wrap">
-  <p class="label sec-label">Serviços e valores</p>
+  <p class="label sec-label">${esc((P.secoes||{}).escopo||"Escopo do projeto")}</p>
   <div class="scope">${P.escopo.map((b,i)=>`
     <article class="block">
       <div class="block-head"><h3><span>${pad(i+1)}</span>${esc(b.titulo)}</h3><span class="sum">${esc(b.resumo||"")}</span></div>
@@ -379,7 +384,7 @@ const prazos = P.prazos&&P.prazos.length ? `
 </div></section>` : "";
 
 const I = P.investimento;
-const invest = `
+const invest = !I ? "" : `
 <section><div class="wrap">
   <div class="invest">
     <div class="invest-top"><span class="label hl">${esc(I.titulo)}</span><span class="label">${esc(I.lateral||"")}</span></div>
@@ -411,7 +416,7 @@ const MARK = LOGO.replace('class="logo"','class="mark"');
 const refs = R && R.videos && R.videos.length ? `
 <section><div class="wrap lead">
   <p class="label sec-label">Referências · Feito pela Agnus</p>
-  <h2>${esc(R.titulo)}</h2>
+  <h2>${br(R.titulo)}</h2>
   ${R.texto?`<p>${esc(R.texto)}</p>`:""}
   <div class="refs">${R.videos.map(v=>`
     <figure class="ref ${v.formato==="h"?"h":"v"}">
@@ -432,7 +437,7 @@ const C = P.cta;
 const cta = `
 <section class="cta"><div class="wrap"><div class="cta-card">
   <p class="label">Próximo passo</p>
-  <h2>${esc(C.titulo)}</h2>
+  <h2>${br(C.titulo)}</h2>
   <p>${esc(C.sub)}</p>
   <a class="btn" href="${C.link?esc(C.link):(C.whatsapp?`https://wa.me/${esc(C.whatsapp)}?text=${encodeURIComponent("Olá! Quero seguir com a proposta "+P.ref+" da Agnus.")}`:"#")}" target="_blank" rel="noopener">${esc(C.botao)}</a>
 </div></div></section>`;
@@ -445,14 +450,17 @@ const footer = `
 </div></footer>`;
 
 document.getElementById("app").innerHTML = hero + projeto + escopo + prazos + invest + refs + conds + cta + footer;
-(function(){const v=document.getElementById("reel"); if(!v) return; v.muted=true; v.defaultMuted=true;
-  if(/[?&]pdf\b/.test(location.search)) return;
-  const fig=v.closest(".reel"); let userPaused=false, visible=true;
-  const sync=()=>{ if(visible && !userPaused){ v.play().catch(()=>{}); } else { v.pause(); } fig.classList.toggle("paused", userPaused); };
-  v.addEventListener("click",()=>{ userPaused=!userPaused; sync(); });
-  if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ visible=es[0].isIntersecting; sync(); },{threshold:0.35}).observe(v); }
-  document.addEventListener("visibilitychange",()=>{ visible=!document.hidden && visible; if(document.hidden) v.pause(); else sync(); });
-  sync(); document.addEventListener("touchstart",()=>{ if(visible&&!userPaused) v.play().catch(()=>{}); },{once:true});
+/* Showreel: sem som não dá para tocar sozinho (regra dos navegadores). O som liga no primeiro toque ou clique na página. */
+(function(){const v=document.getElementById("reel"); if(!v||PDF) return; v.muted=true; v.defaultMuted=true;
+  const fig=v.closest(".reel"); let userPaused=false, visible=true, sound=false;
+  const sync=()=>{ if(visible&&!userPaused&&!document.hidden){ v.play().catch(()=>{}); } else { v.pause(); }
+    fig.classList.toggle("paused",userPaused); fig.classList.toggle("sound",sound); };
+  const unmute=()=>{ if(sound) return false; if(navigator.userActivation&&!navigator.userActivation.isActive) return false;
+    sound=true; v.muted=false; v.volume=1; const pr=v.play(); if(pr) pr.catch(()=>{ sound=false; v.muted=true; sync(); }); sync(); return true; };
+  ["click","touchend","keydown"].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target!==v) unmute(); },{capture:true,passive:true}));
+  v.addEventListener("click",()=>{ if(unmute()) return; userPaused=!userPaused; sync(); });
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; sync(); },{threshold:.35}).observe(v);
+  document.addEventListener("visibilitychange",sync); sync();
 })();
 /* Palavras em destaque (PROPOSTA.destaques) */
 (function(){
