@@ -216,6 +216,7 @@ const PROPOSTA = {
   destaques: [], // palavras que ganham destaque laranja no texto
   /* PADRÃO DE DIAGRAMAÇÃO
      - Títulos (titulo, projeto, cta.titulo, referencias.titulo): quebre no meio da frase com "\n",
+       e no cta.sub quebre uma frase por linha. Ex.: "Confirme a opção e a gente reserva o filmmaker para o dia 05/12.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
        como o designer faria. Ex.: "Escolha o formato.\nA gente cuida do resto." (nunca deixar 1 palavra sozinha na linha).
      - Opcionais: rotulo ("Tabela de serviços"), preparada ("Tabela preparada para"),
        secoes: { projeto: "Como funciona", escopo: "Serviços e valores" },
@@ -420,7 +421,7 @@ const cta = `
 <section class="cta"><div class="wrap"><div class="cta-card">
   <p class="label">Próximo passo</p>
   <h2>${br(C.titulo)}</h2>
-  <p>${esc(C.sub)}</p>
+  <p>${br(C.sub)}</p>
   <a class="btn" href="${C.link?esc(C.link):(C.whatsapp?`https://wa.me/${esc(C.whatsapp)}?text=${encodeURIComponent("Olá! Quero seguir com a proposta "+P.ref+" da Agnus.")}`:"#")}" target="_blank" rel="noopener">${esc(C.botao)}</a>
 </div></div></section>`;
 

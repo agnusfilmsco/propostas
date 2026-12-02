@@ -294,7 +294,7 @@ const PROPOSTA = {
 
   cta: {
     titulo: "Vamos registrar\na noite da Coopa?",
-    sub: "Confirme a opção e a gente reserva o filmmaker para o dia 05/12. Enquanto isso, veja mais do nosso trabalho no Instagram.",
+    sub: "Confirme a opção e a gente reserva o filmmaker para o dia 05/12.\nEnquanto isso, veja mais do nosso trabalho no Instagram.",
     botao: "Conheça nosso Instagram",
     link: "https://www.instagram.com/agnus_films/",
     whatsapp: "",
@@ -406,7 +406,7 @@ const cta = `
 <section class="cta"><div class="wrap"><div class="cta-card">
   <p class="label">Próximo passo</p>
   <h2>${br(C.titulo)}</h2>
-  <p>${esc(C.sub)}</p>
+  <p>${br(C.sub)}</p>
   <a class="btn" href="${C.link?esc(C.link):(C.whatsapp?`https://wa.me/${esc(C.whatsapp)}?text=${encodeURIComponent("Olá! Quero seguir com a proposta "+P.ref+" da Agnus.")}`:"#")}" target="_blank" rel="noopener">${esc(C.botao)}</a>
 </div></div></section>`;
 
