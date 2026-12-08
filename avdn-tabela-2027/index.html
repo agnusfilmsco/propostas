@@ -164,7 +164,7 @@ footer{background:var(--night);color:#8f8a83;padding:48px 0}
   .grid3,.steps,.conds{grid-template-columns:1fr}
   .today{grid-template-columns:1fr}.today .val{text-align:left}
   .pack{grid-template-columns:1fr}.pack-head{border-right:0;border-bottom:1px solid var(--line)}
-  .av-row{grid-template-columns:1fr auto;padding:14px 18px}.av-row .d{display:none}.av-row.h{display:none}.av-row small{display:block}
+  .av-row{grid-template-columns:1fr auto;padding:14px 18px}.av-row .d{display:none}.av-row.h{display:none}.av-row small{display:block}.line.q{flex-direction:column;gap:4px}.line.q span:last-child{align-self:flex-end}
   .ticker span{font-size:18px}
   .foot .r{text-align:left}
 }
@@ -179,7 +179,6 @@ if (PDF) document.documentElement.classList.add("static");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const br = s => esc(s).replace(/\n/g,"<br>").replace(/\{([^}]+)\}/g,'<em class="hl">$1</em>');
 const brl = n => "R$ " + n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const TORNEIOS = 11;
 
 const P = {
  "cliente": "AVDN SPORTS",
@@ -490,18 +489,28 @@ const P = {
  "cta": {
   "titulo": "Tem torneio chegando?\nÉ só {chamar}.",
   "sub": "Mande a data e o pacote que a gente reserva a equipe.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
+ },
+ "rotulo": "Tabela de serviços",
+ "ano": "2027",
+ "preparada": "Tabela preparada para",
+ "unidade": {
+  "n": 11,
+  "nome": "torneio",
+  "plural": "torneios"
  }
 };
 
 let i=0; const rv=(c="")=>`class="rv ${c}" style="--i:${i++%6}"`;
+const U = P.unidade || null;            /* ex.: {n:11, nome:"torneio", plural:"torneios"} */
+const porU = U ? " por "+U.nome : "";
 const sum = items => items.reduce((a,[,v,q])=>a+v*(q||1),0);
 
 const hero = `
 <header class="hero" id="hero">
   <div class="hero-bg"><video id="reel" src="${P.reel.src}" poster="${P.reel.poster}" muted loop playsinline preload="auto"${PDF?"":" autoplay"}></video><span class="reel-state"></span></div>
   <div class="wrap">
-    <div class="topbar">${LOGO}<span class="label">Tabela de serviços · 2027</span></div>
-    <p class="label pre">Tabela preparada para</p>
+    <div class="topbar">${LOGO}<span class="label">${esc(P.rotulo||"Proposta comercial")} · ${esc(P.ano||"")}</span></div>
+    <p class="label pre">${esc(P.preparada||"Proposta preparada para")}</p>
     <h1>${br(P.cliente)}</h1>
     <p class="proj">${br(P.projeto)}</p>
     <div class="meta">${P.meta.map(([k,v])=>`<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
@@ -518,7 +527,7 @@ const mani = `
 
 const difs = `
 <section class="sec"><div class="wrap">
-  <p class="label sl num rv">${esc(P.difs.label)}</p>
+  <p class="label sl num rv">${esc(P.difs.label||"Por que a Agnus")}</p>
   <h2 ${rv()}>${br(P.difs.titulo)}</h2>
   <p ${rv(`lead`)}>${esc(P.difs.lead)}</p>
   <div class="grid3">${P.difs.cards.map(([k,t,d])=>`<div ${rv(`card hov`)}><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
@@ -526,35 +535,35 @@ const difs = `
 
 const proc = `
 <section class="sec"><div class="wrap">
-  <p class="label sl num rv">Como funciona</p>
+  <p class="label sl num rv">${esc(P.proc.label||"Como funciona")}</p>
   <h2 ${rv()}>${br(P.proc.titulo)}</h2>
   <div class="steps">${P.proc.steps.map(([k,t,d])=>`<div ${rv(`step hov`)}><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
-  <div ${rv(`today`)}>
-    <div><span class="label">Como está hoje</span><h3>${br(P.hoje.titulo)}</h3><p>${esc(P.hoje.texto)}</p></div>
-    <div class="val">${brl(P.hoje.valor)}<small>por torneio · ${brl(P.hoje.valor*TORNEIOS)} em ${TORNEIOS} torneios</small></div>
-  </div>
+  ${P.hoje?`<div ${rv(`today`)}>
+    <div><span class="label">${esc(P.hoje.label||"Como está hoje")}</span><h3>${br(P.hoje.titulo)}</h3><p>${esc(P.hoje.texto)}</p></div>
+    <div class="val">${brl(P.hoje.valor)}<small>${U?`por ${esc(U.nome)} · ${brl(P.hoje.valor*U.n)} em ${U.n} ${esc(U.plural)}`:esc(P.hoje.sub||"")}</small></div>
+  </div>`:""}
 </div></section>`;
 
 const packs = `
 <section class="sec"><div class="wrap">
-  <p class="label sl num rv">Pacotes</p>
+  <p class="label sl num rv">${esc(P.pacotesLabel||"Pacotes")}</p>
   <h2 ${rv()}>${br(P.pacotesTitulo)}</h2>
-  <p ${rv(`lead`)}>Cada pacote mostra o que entra e quanto custa cada parte. O total já tem impostos inclusos.</p>
+  <p ${rv(`lead`)}>${esc(P.pacotesLead||"Cada pacote mostra o que entra e quanto custa cada parte. O total já tem impostos inclusos.")}</p>
   <div class="packs">${P.pacotes.map((k,n)=>{const t=sum(k.itens);return `
     <div ${rv("pack hov t"+(n+1)+(k.best?" best":""))}>
-      <div class="pack-head"><span class="label">Pacote ${n+1}</span><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p>${k.best?`<span class="badge">${esc(k.best)}</span>`:""}</div>
+      <div class="pack-head"><span class="label">${esc(k.rotulo||("Pacote "+(n+1)))}</span><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p>${k.best?`<span class="badge">${esc(k.best)}</span>`:""}</div>
       <div class="pack-body">
-        ${k.itens.map(([nm,v,q],j)=>`<div class="line" style="--j:${j}"><span>${esc(nm)}</span><span>${q&&q>1?`${q} × ${brl(v)} = `:""}${brl(v*(q||1))}</span></div>`).join("")}
-        <div class="tot"><span class="label">Total por torneio</span><b>${brl(t)}</b></div>
-        <p class="year">${brl(t*TORNEIOS)} em ${TORNEIOS} torneios</p>
+        ${k.itens.map(([nm,v,q],j)=>`<div class="line${q&&q>1?" q":""}" style="--j:${j}"><span>${esc(nm)}</span><span>${q&&q>1?`${q} × ${brl(v)} = `:""}${brl(v*(q||1))}</span></div>`).join("")}
+        <div class="tot"><span class="label">Total${porU}</span><b>${brl(t)}</b></div>
+        ${U&&U.n>1?`<p class="year">${brl(t*U.n)} em ${U.n} ${esc(U.plural)}</p>`:(k.rodape?`<p class="year">${esc(k.rodape)}</p>`:"")}
       </div>
     </div>`}).join("")}</div>
-  <p ${rv(`pnote`)}>${esc(P.pacotesNota)}</p>
+  ${P.pacotesNota?`<p ${rv(`pnote`)}>${esc(P.pacotesNota)}</p>`:""}
 </div></section>`;
 
-const avulsos = `
+const avulsos = !P.avulsos ? "" : `
 <section class="sec"><div class="wrap">
-  <p class="label sl num rv">Avulsos</p>
+  <p class="label sl num rv">${esc(P.avulsosLabel||"Avulsos")}</p>
   <h2 ${rv()}>${br(P.avulsosTitulo)}</h2>
   <div ${rv(`av`)}>
     <div class="av-row h"><span>Serviço</span><span class="d">Detalhe</span><span>Valor</span></div>
@@ -566,6 +575,7 @@ const conds = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">Condições</p>
   <div class="conds">${P.condicoes.map(([k,v])=>`<div ${rv(`cond hov`)}><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
+  ${P.validade?`<p ${rv(`pnote`)}><b style="color:var(--brand)">${esc(P.validade)}</b></p>`:""}
 </div></section>`;
 
 const cta = `

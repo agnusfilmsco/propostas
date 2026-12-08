@@ -1,0 +1,168 @@
+{
+ "_title": "Proposta · Aust Capital · Agnus Films",
+ "_desc": "Série de 12 vídeos gravados em uma meia diária, com 2 ou 1 câmera.",
+ "rotulo": "Proposta comercial",
+ "ano": "2026",
+ "preparada": "Proposta preparada para",
+ "cliente": "AUST CAPITAL",
+ "projeto": "Série de 12 vídeos\ngravados em um só dia",
+ "meta": [
+  [
+   "Entrega",
+   "12 vídeos de até 3 min"
+  ],
+  [
+   "Captação",
+   "Meia diária · até 6h"
+  ],
+  [
+   "Valores",
+   "Impostos inclusos"
+  ]
+ ],
+ "reel": {
+  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
+  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
+ },
+ "palavras": [
+  "Autoridade",
+  "Constância",
+  "Narrativa",
+  "Eternizando instantes em memórias"
+ ],
+ "manifesto": "Autoridade se constrói com constância. Uma ideia bem dita, toda semana, no mesmo padrão de imagem. A gente organiza a pauta, grava tudo num dia e entrega a série pronta para a Aust publicar.",
+ "difs": {
+  "label": "Por que a Agnus",
+  "titulo": "Não é só gravar.\nÉ {construir presença}.",
+  "lead": "Uma produtora inteira por trás da série: direção, captação e edição com a mesma linguagem do primeiro ao último vídeo.",
+  "cards": [
+   [
+    "01",
+    "Pauta antes da câmera",
+    "Os 12 temas e a ordem de gravação definidos antes. Ninguém improvisa no dia."
+   ],
+   [
+    "02",
+    "Um dia, a série inteira",
+    "Meia diária de gravação para sair com conteúdo de semanas, sem tomar a agenda de quem fala."
+   ],
+   [
+    "03",
+    "Dois ângulos",
+    "Com 2 câmeras, plano aberto e fechado ao mesmo tempo. A edição ganha cortes naturais e ritmo."
+   ],
+   [
+    "04",
+    "Edição dentro de casa",
+    "Cor, áudio, trilha e cortes feitos pelo nosso time, com o mesmo padrão em todos os vídeos."
+   ],
+   [
+    "05",
+    "Quem já conhece a Aust",
+    "A gente já cobriu eventos e conteúdos da Aust. A linguagem da marca já é familiar."
+   ],
+   [
+    "06",
+    "Nota fiscal inclusa",
+    "Todos os valores já incluem impostos. O preço da proposta é o preço final."
+   ]
+  ]
+ },
+ "proc": {
+  "titulo": "Da pauta\nà {publicação}.",
+  "steps": [
+   [
+    "Antes",
+    "Pauta",
+    "Os 12 temas aprovados por vocês e a ordem de gravação organizada."
+   ],
+   [
+    "No dia",
+    "Gravação",
+    "Até 6h de captação com luz, áudio e direção no set."
+   ],
+   [
+    "Depois",
+    "Edição",
+    "Os 12 vídeos de até 3 min editados pelo nosso time, com 2 rodadas de ajuste."
+   ],
+   [
+    "Entrega",
+    "Pronto para postar",
+    "Arquivos por link, prontos para as redes da Aust."
+   ]
+  ]
+ },
+ "pacotesLabel": "Investimento",
+ "pacotesTitulo": "Escolha o formato\nda {gravação}.",
+ "pacotesLead": "As duas opções entregam os mesmos 12 vídeos. Muda o número de câmeras no set. Os valores já têm impostos inclusos.",
+ "pacotes": [
+  {
+   "rotulo": "Opção 1",
+   "nome": "Com 2 câmeras",
+   "desc": "Plano aberto e fechado gravando juntos. Vídeos mais dinâmicos, com cortes naturais.",
+   "best": "Recomendado",
+   "itens": [
+    [
+     "Direção criativa e pauta dos 12 vídeos",
+     750
+    ],
+    [
+     "Captação · 2 câmeras, luz e áudio (até 6h)",
+     2850
+    ],
+    [
+     "Edição por vídeo (até 3 min)",
+     262.5,
+     12
+    ]
+   ],
+   "rodape": "R$ 562,50 por vídeo"
+  },
+  {
+   "rotulo": "Opção 2",
+   "nome": "Com 1 câmera",
+   "desc": "Um ângulo bem enquadrado, com luz e áudio caprichados. Mais enxuto, mesma qualidade.",
+   "itens": [
+    [
+     "Direção criativa e pauta dos 12 vídeos",
+     750
+    ],
+    [
+     "Captação · 1 câmera, luz e áudio (até 6h)",
+     1600
+    ],
+    [
+     "Edição por vídeo (até 3 min)",
+     262.5,
+     12
+    ]
+   ],
+   "rodape": "R$ 458,33 por vídeo"
+  }
+ ],
+ "pacotesNota": "As duas opções incluem atendimento, logística da equipe, cor, áudio e trilha, 2 rodadas de ajuste e nota fiscal. O formato (vertical ou horizontal) é definido com vocês no briefing.",
+ "condicoes": [
+  [
+   "Pagamento",
+   "50% na aprovação e 50% na entrega, com nota fiscal."
+  ],
+  [
+   "Aprovações",
+   "Pauta aprovada antes da gravação e 2 rodadas de ajuste nos vídeos."
+  ],
+  [
+   "Entrega",
+   "Arquivos por link de download, prontos para publicar."
+  ],
+  [
+   "Direitos de uso",
+   "Licença total do material para a Aust Capital, sem restrição de prazo ou mídia."
+  ]
+ ],
+ "validade": "Proposta válida por 7 dias",
+ "cta": {
+  "titulo": "Vamos gravar\na {série} da Aust?",
+  "sub": "Confirme a opção e a gente agenda a gravação.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "cliente": "AVDN SPORTS",
+ "projeto": "Cobertura audiovisual dos torneios\nda temporada 2027",
+ "meta": [
+  [
+   "Torneios por ano",
+   "11"
+  ],
+  [
+   "Captação",
+   "Meia diária · até 6h"
+  ],
+  [
+   "Valores",
+   "Impostos inclusos"
+  ]
+ ],
+ "reel": {
+  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
+  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
+ },
+ "palavras": [
+  "Estética",
+  "Narrativa",
+  "Intenção",
+  "Eternizando instantes em memórias"
+ ],
+ "manifesto": "Todo torneio tem uma história. O ponto decisivo, a comemoração, o patrocinador no lugar certo. A gente chega antes, registra tudo e entrega enquanto o assunto ainda está quente.",
+ "difs": {
+  "label": "Por que a Agnus",
+  "titulo": "Não é só gravar.\nÉ {contar o torneio}.",
+  "lead": "Uma produtora inteira por trás de cada filmmaker: direção, edição e entrega no prazo, torneio após torneio.",
+  "cards": [
+   [
+    "01",
+    "Equipe de produtora",
+    "Se alguém tiver um imprevisto, a gente garante a substituição. O torneio nunca fica sem cobertura."
+   ],
+   [
+    "02",
+    "Edição dentro de casa",
+    "Highlights, pílulas e fotos editados pelo nosso time, com a mesma linguagem em todos os torneios."
+   ],
+   [
+    "03",
+    "Patrocinador em destaque",
+    "Pílulas exclusivas para cada patrocinador, para mostrar valor a quem investe no torneio."
+   ],
+   [
+    "04",
+    "Entrega rápida",
+    "Highlight no prazo combinado e, se precisar, no mesmo dia do torneio."
+   ],
+   [
+    "05",
+    "Foto e vídeo juntos",
+    "Filmmaker e fotógrafo no mesmo evento, com tudo editado e entregue pelo mesmo time."
+   ],
+   [
+    "06",
+    "Nota fiscal inclusa",
+    "Todos os valores já incluem impostos. O preço da tabela é o preço final."
+   ]
+  ]
+ },
+ "proc": {
+  "titulo": "Do briefing\nà {entrega}.",
+  "steps": [
+   [
+    "Antes",
+    "Briefing",
+    "Data, horário, patrocinadores e os momentos que não podem faltar."
+   ],
+   [
+    "No dia",
+    "Captação",
+    "Até 6h de cobertura no torneio, com câmera, luz e áudio."
+   ],
+   [
+    "Depois",
+    "Edição",
+    "Highlight, pílulas e fotos editados pelo nosso time."
+   ],
+   [
+    "Entrega",
+    "Pronto para postar",
+    "Arquivos por link, prontos para as redes da AVDN e dos patrocinadores."
+   ]
+  ]
+ },
+ "hoje": {
+  "titulo": "1 filmmaker por até 6h\n+ 1 highlight horizontal de até 90s",
+  "texto": "É o formato que já roda nos torneios. Com a tabela, dá para crescer a cobertura quando o torneio pedir.",
+  "valor": 1500
+ },
+ "pacotesTitulo": "Escolha o tamanho\nda {cobertura}.",
+ "pacotes": [
+  {
+   "nome": "Essencial",
+   "desc": "O formato de hoje: vídeo do torneio na horizontal.",
+   "itens": [
+    [
+     "Filmmaker · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Highlight horizontal (até 90s)",
+     600
+    ]
+   ]
+  },
+  {
+   "nome": "Foto + Vídeo",
+   "desc": "O torneio em vídeo e em fotos, no mesmo dia.",
+   "itens": [
+    [
+     "Filmmaker · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Fotógrafo · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Edição das fotos",
+     700
+    ],
+    [
+     "Highlight horizontal (até 90s)",
+     600
+    ]
+   ]
+  },
+  {
+   "nome": "Patrocinadores",
+   "desc": "Foto e vídeo com pílulas para as marcas que investem no torneio.",
+   "itens": [
+    [
+     "Filmmaker · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Fotógrafo · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Edição das fotos",
+     700
+    ],
+    [
+     "Pílulas por patrocinador",
+     400,
+     4
+    ]
+   ]
+  },
+  {
+   "nome": "Completo",
+   "desc": "Highlight nos dois formatos, fotos e pílulas para os patrocinadores.",
+   "best": "Recomendado",
+   "itens": [
+    [
+     "Filmmaker · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Fotógrafo · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Edição das fotos",
+     700
+    ],
+    [
+     "Highlight horizontal (até 90s)",
+     600
+    ],
+    [
+     "Versão vertical do highlight",
+     200
+    ],
+    [
+     "Pílulas por patrocinador",
+     400,
+     4
+    ]
+   ]
+  },
+  {
+   "nome": "Premium",
+   "desc": "Tudo do Completo, com drone, stories em tempo real e mais pílulas.",
+   "dark": true,
+   "itens": [
+    [
+     "Filmmaker · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Fotógrafo · meia diária (até 6h)",
+     900
+    ],
+    [
+     "Edição das fotos",
+     700
+    ],
+    [
+     "Highlight horizontal (até 90s)",
+     600
+    ],
+    [
+     "Versão vertical do highlight",
+     200
+    ],
+    [
+     "Pílulas por patrocinador",
+     400,
+     6
+    ],
+    [
+     "Drone · imagens aéreas",
+     400
+    ],
+    [
+     "Storymaker · meia diária",
+     600
+    ]
+   ]
+  }
+ ],
+ "pacotesNota": "Captação de meia diária (até 6h no torneio) em todos os pacotes. Pílula extra: R$ 400,00. Hora extra: R$ 150,00 por profissional.",
+ "avulsosTitulo": "Precisa de algo\n{a mais}?",
+ "avulsos": [
+  [
+   "Filmmaker",
+   "Meia diária (até 6h) · diária cheia (até 10h)",
+   "R$ 900,00 · R$ 1.300,00"
+  ],
+  [
+   "Fotógrafo",
+   "Meia diária (até 6h) · diária cheia (até 10h)",
+   "R$ 900,00 · R$ 1.300,00"
+  ],
+  [
+   "Edição das fotos",
+   "Meia diária · diária cheia · galeria completa",
+   "R$ 700,00 · R$ 1.100,00"
+  ],
+  [
+   "Highlight horizontal",
+   "Até 90s, com trilha e cor tratada",
+   "R$ 600,00"
+  ],
+  [
+   "Versão vertical do highlight",
+   "Para Reels e Stories",
+   "+ R$ 200,00"
+  ],
+  [
+   "Pílula por patrocinador",
+   "Vídeo curto exclusivo para cada marca",
+   "R$ 400,00"
+  ],
+  [
+   "Aftermovie / vídeo case",
+   "Até 3 min, a história do torneio",
+   "R$ 1.200,00"
+  ],
+  [
+   "Storymaker",
+   "Stories em tempo real · meia diária · diária cheia",
+   "R$ 600,00 · R$ 900,00"
+  ],
+  [
+   "Drone",
+   "Imagens aéreas, adicional na captação",
+   "+ R$ 400,00"
+  ],
+  [
+   "Entrega no mesmo dia",
+   "Highlight pronto antes do fim do torneio",
+   "+ R$ 400,00"
+  ],
+  [
+   "Hora extra",
+   "Filmmaker ou fotógrafo · storymaker",
+   "R$ 150,00 · R$ 100,00"
+  ]
+ ],
+ "condicoes": [
+  [
+   "Pagamento",
+   "Faturamento por torneio, com nota fiscal emitida pela Agnus."
+  ],
+  [
+   "Agendamento",
+   "Mande a data, o horário e o pacote. A gente confirma a equipe."
+  ],
+  [
+   "Fotos",
+   "Galeria completa do torneio, sem limite de quantidade, tratada pelo nosso time."
+  ],
+  [
+   "Direitos de uso",
+   "Licença total para a AVDN e para os patrocinadores divulgarem o material."
+  ]
+ ],
+ "cta": {
+  "titulo": "Tem torneio chegando?\nÉ só {chamar}.",
+  "sub": "Mande a data e o pacote que a gente reserva a equipe.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
+ },
+ "_title": "Tabela de serviços · AVDN Sports · Agnus Films",
+ "_desc": "Cobertura audiovisual dos torneios: pacotes, valores e entregas.",
+ "rotulo": "Tabela de serviços",
+ "ano": "2027",
+ "preparada": "Tabela preparada para",
+ "unidade": {
+  "n": 11,
+  "nome": "torneio",
+  "plural": "torneios"
+ }
+}

@@ -1,0 +1,21 @@
+# Padrão Imersivo · propostas e tabelas da Agnus
+
+Padrão oficial desde 08/12/2026 (primeiro uso: AVDN Sports, tabela 2027; depois Aust Capital, ORÇ #2026606).
+
+Página de rolagem imersiva: showreel em tela cheia que toca sozinho, ticker, manifesto que acende palavra por palavra,
+diferenciais, como funciona, pacotes com o valor de cada item e total, avulsos (opcional), condições e convite final.
+Tudo aparece ao rolar, descendo e subindo. Caixas com cores por pacote (cinza, areia, marrom, laranja, escuro),
+hover/toque nas caixas. `?pdf=1` mostra tudo estático para gerar o PDF em uma página.
+
+## Como gerar
+1. Copie `exemplo-proposta.json` (proposta com opções) ou `exemplo-tabela.json` (tabela com pacotes, avulsos e projeção anual).
+2. Edite os textos e valores. Itens: `["Nome", valor, quantidade?]`. O total é a soma.
+3. `python3 modelo-imersivo/build.py meu.json <cliente-numero>/index.html`
+
+## Campos opcionais
+- `rotulo`, `ano`, `preparada`: textos do topo ("Proposta comercial · 2026", "Proposta preparada para").
+- `unidade: {n, nome, plural}`: mostra "Total por torneio" e a projeção "R$ X em 11 torneios".
+- `hoje`: caixa escura "Como está hoje".
+- `pacotesLabel`, `pacotesLead`, `pacotesNota`; em cada pacote `rotulo` ("Opção 1"), `best` (selo), `rodape` ("R$ 562,50 por vídeo").
+- `avulsos`, `avulsosTitulo`: tabela de serviços avulsos.
+- `validade`.
