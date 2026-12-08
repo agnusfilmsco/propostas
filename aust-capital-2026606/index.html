@@ -225,6 +225,7 @@ body{counter-reset:sec}
 footer{background:var(--night)}
 .foot .tag-line.sub{margin-top:8px;color:#8f8a83}
 .hero{background:var(--night);border-bottom:0}
+.pdf .hero.cine{min-height:720px!important}
 .hero.cine{min-height:100svh;display:flex;flex-direction:column;padding:0}
 .hero.cine > .wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;width:100%;padding-top:28px;padding-bottom:28px}
 .hero.cine .pre{margin-top:auto}
@@ -371,6 +372,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 /* "\n" no texto vira quebra de linha: use para quebrar títulos no meio da frase, como na diagramação */
 const br = s => esc(s).replace(/\n/g,"<br>").replace(/\{([^}]+)\}/g,'<em class="hl">$1</em>');
 const PDF = /[?&]pdf\b/.test(location.search);
+if (PDF) document.documentElement.classList.add("pdf");
 const pad = n => String(n).padStart(2,"0");
 const P = PROPOSTA;
 
