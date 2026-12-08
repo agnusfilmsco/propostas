@@ -4,7 +4,7 @@ Padrão oficial desde 08/12/2026 (primeiro uso: AVDN Sports, tabela 2027; depois
 
 Página de rolagem imersiva: showreel em tela cheia que toca sozinho, ticker, manifesto que acende palavra por palavra,
 diferenciais, como funciona, pacotes com o valor de cada item e total, avulsos (opcional), condições e convite final.
-Tudo aparece ao rolar, descendo e subindo. Caixas com cores por pacote (cinza, areia, marrom, laranja, escuro),
+Títulos e textos aparecem palavra por palavra e os blocos sobem ao rolar, descendo e subindo (também com "reduzir movimento" ligado no celular, só com fade). Caixas com cores por pacote (cinza, areia, marrom, laranja, escuro),
 hover/toque nas caixas. `?pdf=1` mostra tudo estático para gerar o PDF em uma página.
 
 ## Como gerar

@@ -151,12 +151,18 @@ footer{background:var(--night);color:#8f8a83;padding:48px 0}
 .pack .tot,.pack .year{opacity:0;transition:opacity .6s ease .9s}.pack.in .tot,.pack.in .year{opacity:1}
 .static .pack .line,.static .pack .tot,.static .pack .year{opacity:1;transform:none;transition:none}
 .static .hov:hover{translate:none;box-shadow:none}
-@media (prefers-reduced-motion:reduce){.pack .line,.pack .tot,.pack .year{opacity:1;transform:none;transition:none}}
 .static .rv{opacity:1;transform:none;transition:none}
 .static .big .w{opacity:1}
 .static .mani{height:auto}.static .mani-stick{position:static;height:auto;padding:110px 0 0}
 .static .hero{min-height:760px;height:760px}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker-track{animation:none}.big .w{opacity:1}.mani{height:auto}.mani-stick{position:static;height:auto;padding:110px 0 0}}
+/* Texto revelado palavra por palavra (títulos e textos de apoio) */
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.split .wd>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--k)*var(--sp,55ms)),opacity .9s ease calc(var(--k)*var(--sp,55ms))}
+.split.in .wd>span{transform:none;opacity:1}
+.rv.split{opacity:1;transform:none}
+.lead.split,.proj.split,.cta-card p.split{--sp:14ms}
+.static .split .wd>span{transform:none;opacity:1;transition:none}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.rv{transform:none}.split .wd>span{transform:none}}
 @media (max-width:760px){
   .wrap{padding:0 20px}
   .meta{grid-template-columns:1fr 1fr}
@@ -439,6 +445,18 @@ const cta = `
 
 document.getElementById("app").innerHTML = hero + mani + difs + proc + packs + avulsos + conds + cta;
 
+/* Divide títulos e textos em palavras para revelar uma a uma */
+function splitWords(el){ let k=0;
+  const walk=n=>{ [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){ const parts=c.textContent.split(/(\s+)/); const frag=document.createDocumentFragment();
+      parts.forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(" "));return;}
+        const w=document.createElement("span"); w.className="wd"; const i=document.createElement("span"); i.textContent=p; i.style.setProperty("--k",k++); w.appendChild(i); frag.appendChild(w); });
+      c.replaceWith(frag);
+    } else if(c.nodeType===1 && c.tagName!=="BR"){ walk(c); }
+  }); };
+  walk(el); el.classList.add("split");
+}
+if(!PDF) document.querySelectorAll(".sec h2, .sec .lead, .cta-card h2, .cta-card > p, .hero h1, .hero .proj").forEach(el=>{ if(!el.classList.contains("rv")) el.classList.add("rv"); splitWords(el); });
 /* Revelar ao rolar, descendo e subindo */
 document.querySelectorAll(".hov,.av-row:not(.h)").forEach(el=>{el.addEventListener("touchstart",()=>el.classList.add("tap"),{passive:true});["touchend","touchcancel"].forEach(ev=>el.addEventListener(ev,()=>setTimeout(()=>el.classList.remove("tap"),450),{passive:true}));});
 if(!PDF && "IntersectionObserver" in window){
