@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="/propostas/favicon.svg" type="image/svg+xml"><link rel="icon" href="/propostas/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/propostas/apple-touch-icon.png">
 <title>Tabela de serviços · AVDN Sports · Agnus Films</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Tabela de serviços · AVDN Sports · Agnus Films">
@@ -13,7 +14,7 @@
 <meta name="theme-color" content="#1e1e1e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--ink:#1e1e1e;--ink-2:#4a4a4a;--muted:#8a8a8a;--paper:#fff;--line:#e6e6e6;--night:#1e1e1e;--brand:#f43a0f;--rust:#cd4524;
+:root{--ink:#1e1e1e;--ink-2:#4a4a4a;--muted:#8a8a8a;--paper:#fff;--line:#e6e6e6;--night:#1e1e1e;--brand:#f43a0f;--rust:#cd4524;--c1:#f1efec;--c2:#e7e4df;--sand:#ebe2d6;--brown:#6b4a36;
 --font:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -63,12 +64,14 @@ section.sec{padding:110px 0 0}
 h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;font-weight:700;letter-spacing:-.025em;margin-top:16px;max-width:20ch}
 .lead{color:var(--ink-2);font-size:18px;margin-top:18px;max-width:58ch}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff}
+.card{border-radius:18px;padding:26px;background:var(--c1)}
+.card:nth-child(3n+2){background:var(--sand)}
+.card:nth-child(3n){background:var(--c2)}
 .card .k{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:30px;line-height:1}
 .card h3{font-size:18px;margin-top:14px;letter-spacing:-.01em}
 .card p{color:var(--ink-2);font-size:14.5px;margin-top:8px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.step{border-top:3px solid var(--brand);padding-top:18px}
+.step{border-top:3px solid var(--brand);padding:20px 20px 22px;background:var(--c1);border-radius:0 0 16px 16px}
 .step .label{color:var(--muted);font-size:10px}
 .step h3{font-size:20px;margin-top:8px}
 .step p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
@@ -80,13 +83,19 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;font-weight:700;letter-spac
 .today .val small{display:block;font-size:13px;font-weight:400;color:#bdbdbd;letter-spacing:0;margin-top:8px}
 /* PACOTES */
 .packs{display:grid;gap:18px;margin-top:40px}
-.pack{border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1.25fr;background:#fff}
-.pack.best{border:2px solid var(--brand)}
-.pack-head{padding:30px;background:#fafafa;border-right:1px solid var(--line);position:relative}
+.pack{--h:var(--c1);--hx:var(--ink);--hp:var(--ink-2);--b:#fbfaf8;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1.25fr;background:var(--b)}
+.pack.t2{--h:var(--sand);--b:#fcfaf6}
+.pack.t3{--h:var(--brown);--hx:#fff;--hp:#e6d6c8;--b:#faf6f2}
+.pack.t4{--h:var(--brand);--hx:#fff;--hp:#ffe1d6;--b:#fff7f4}
+.pack.t5{--h:var(--night);--hx:#fff;--hp:#bdbdbd;--b:#f6f6f6}
+.pack.t3 .pack-head .label,.pack.t4 .pack-head .label{color:#fff;opacity:.8}
+.pack.t4 .badge{background:#fff;color:var(--brand)}
+.pack.best{box-shadow:0 0 0 2px var(--brand)}
+.pack-head{padding:30px;background:var(--h);color:var(--hx);position:relative}
 .pack.dark .pack-head{background:var(--night);color:#fff;border-right:0}
 .pack-head .label{color:var(--brand)}
 .pack-head h3{font-size:28px;letter-spacing:-.02em;margin-top:10px;line-height:1.1}
-.pack-head p{color:var(--ink-2);font-size:14.5px;margin-top:10px}
+.pack-head p{color:var(--hp);font-size:14.5px;margin-top:10px}
 .pack.dark .pack-head p{color:#bdbdbd}
 .badge{display:inline-block;margin-top:16px;background:var(--brand);color:#fff;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
 .pack-body{padding:26px 30px}
@@ -98,17 +107,22 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;font-weight:700;letter-spac
 .year{font-size:13px;color:var(--muted);margin-top:6px;text-align:right}
 .pnote{font-size:13px;color:var(--muted);margin-top:18px;max-width:72ch}
 /* AVULSOS */
-.av{margin-top:40px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.av-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;padding:16px 26px;border-bottom:1px solid var(--line);align-items:baseline}
+.av{margin-top:40px;border-radius:22px;overflow:hidden;background:var(--c1)}
+.av-row:not(.h){transition:background-color .3s ease,padding-left .3s ease}
+.av-row:not(.h):hover,.av-row.tap{background:#fff;padding-left:34px}
+.av-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;padding:16px 26px;border-bottom:1px solid #e4e0da;align-items:baseline}
 .av-row:last-child{border-bottom:0}
-.av-row.h{background:#fafafa}
+.av-row.h{background:var(--sand)}
 .av-row.h span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .av-row b{font-weight:700}
 .av-row small{display:none;color:var(--muted);font-size:13px;margin-top:2px;font-weight:400}
 .av-row .p{color:var(--brand);font-weight:700;white-space:nowrap}
 /* CONDIÇÕES */
 .conds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
-.cond{border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.cond{border-radius:16px;padding:20px 22px;background:var(--c1)}
+.cond:hover,.cond.tap{background:var(--brand)!important;color:#fff}
+.cond:hover .label,.cond.tap .label,.cond:hover p,.cond.tap p{color:#fff}
+.cond .label,.cond p{transition:color .35s ease}
 .cond .label{color:var(--brand);font-size:10px}
 .cond p{margin-top:8px;font-size:14.5px;color:var(--ink-2)}
 /* CTA */
@@ -126,8 +140,18 @@ footer{background:var(--night);color:#8f8a83;padding:48px 0}
 .foot .r{text-align:right;font-size:11px;letter-spacing:.24em;text-transform:uppercase;line-height:2}
 .foot .r a{color:var(--brand);text-decoration:none;letter-spacing:.1em;text-transform:none;font-size:13px}
 /* REVELAR AO ROLAR (nos dois sentidos) */
-.rv{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.rv{--d:calc(var(--i,0) * 90ms);opacity:0;transform:translateY(56px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d),translate .35s ease,box-shadow .35s ease,background-color .35s ease,color .35s ease,border-color .35s ease}
 .rv.in{opacity:1;transform:none}
+
+.hov{cursor:default}
+.hov:hover,.hov.tap{translate:0 -8px;box-shadow:0 22px 44px -22px rgba(30,30,30,.35)}
+.card.hov:hover .k,.card.tap .k{color:var(--rust)}
+.pack .line{opacity:0;transform:translateX(-14px);transition:opacity .5s ease calc(var(--j)*70ms + .35s),transform .5s ease calc(var(--j)*70ms + .35s)}
+.pack.in .line{opacity:1;transform:none}
+.pack .tot,.pack .year{opacity:0;transition:opacity .6s ease .9s}.pack.in .tot,.pack.in .year{opacity:1}
+.static .pack .line,.static .pack .tot,.static .pack .year{opacity:1;transform:none;transition:none}
+.static .hov:hover{translate:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.pack .line,.pack .tot,.pack .year{opacity:1;transform:none;transition:none}}
 .static .rv{opacity:1;transform:none;transition:none}
 .static .big .w{opacity:1}
 .static .mani{height:auto}.static .mani-stick{position:static;height:auto;padding:110px 0 0}
@@ -469,7 +493,7 @@ const P = {
  }
 };
 
-let i=0; const rv=()=>`class="rv" style="--i:${i++%6}"`;
+let i=0; const rv=(c="")=>`class="rv ${c}" style="--i:${i++%6}"`;
 const sum = items => items.reduce((a,[,v,q])=>a+v*(q||1),0);
 
 const hero = `
@@ -496,16 +520,16 @@ const difs = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">${esc(P.difs.label)}</p>
   <h2 ${rv()}>${br(P.difs.titulo)}</h2>
-  <p class="lead" ${rv()}>${esc(P.difs.lead)}</p>
-  <div class="grid3">${P.difs.cards.map(([k,t,d])=>`<div class="card" ${rv()}><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+  <p ${rv(`lead`)}>${esc(P.difs.lead)}</p>
+  <div class="grid3">${P.difs.cards.map(([k,t,d])=>`<div ${rv(`card hov`)}><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
 </div></section>`;
 
 const proc = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">Como funciona</p>
   <h2 ${rv()}>${br(P.proc.titulo)}</h2>
-  <div class="steps">${P.proc.steps.map(([k,t,d])=>`<div class="step" ${rv()}><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
-  <div class="today" ${rv()}>
+  <div class="steps">${P.proc.steps.map(([k,t,d])=>`<div ${rv(`step hov`)}><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+  <div ${rv(`today`)}>
     <div><span class="label">Como está hoje</span><h3>${br(P.hoje.titulo)}</h3><p>${esc(P.hoje.texto)}</p></div>
     <div class="val">${brl(P.hoje.valor)}<small>por torneio · ${brl(P.hoje.valor*TORNEIOS)} em ${TORNEIOS} torneios</small></div>
   </div>
@@ -515,24 +539,24 @@ const packs = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">Pacotes</p>
   <h2 ${rv()}>${br(P.pacotesTitulo)}</h2>
-  <p class="lead" ${rv()}>Cada pacote mostra o que entra e quanto custa cada parte. O total já tem impostos inclusos.</p>
+  <p ${rv(`lead`)}>Cada pacote mostra o que entra e quanto custa cada parte. O total já tem impostos inclusos.</p>
   <div class="packs">${P.pacotes.map((k,n)=>{const t=sum(k.itens);return `
-    <div class="pack${k.best?" best":""}${k.dark?" dark":""}" ${rv()}>
+    <div ${rv("pack hov t"+(n+1)+(k.best?" best":""))}>
       <div class="pack-head"><span class="label">Pacote ${n+1}</span><h3>${esc(k.nome)}</h3><p>${esc(k.desc)}</p>${k.best?`<span class="badge">${esc(k.best)}</span>`:""}</div>
       <div class="pack-body">
-        ${k.itens.map(([nm,v,q])=>`<div class="line"><span>${esc(nm)}</span><span>${q&&q>1?`${q} × ${brl(v)} = `:""}${brl(v*(q||1))}</span></div>`).join("")}
+        ${k.itens.map(([nm,v,q],j)=>`<div class="line" style="--j:${j}"><span>${esc(nm)}</span><span>${q&&q>1?`${q} × ${brl(v)} = `:""}${brl(v*(q||1))}</span></div>`).join("")}
         <div class="tot"><span class="label">Total por torneio</span><b>${brl(t)}</b></div>
         <p class="year">${brl(t*TORNEIOS)} em ${TORNEIOS} torneios</p>
       </div>
     </div>`}).join("")}</div>
-  <p class="pnote" ${rv()}>${esc(P.pacotesNota)}</p>
+  <p ${rv(`pnote`)}>${esc(P.pacotesNota)}</p>
 </div></section>`;
 
 const avulsos = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">Avulsos</p>
   <h2 ${rv()}>${br(P.avulsosTitulo)}</h2>
-  <div class="av" ${rv()}>
+  <div ${rv(`av`)}>
     <div class="av-row h"><span>Serviço</span><span class="d">Detalhe</span><span>Valor</span></div>
     ${P.avulsos.map(([n,d,v])=>`<div class="av-row"><b>${esc(n)}<small>${esc(d)}</small></b><span class="d" style="color:var(--muted);font-size:14px">${esc(d)}</span><span class="p">${esc(v)}</span></div>`).join("")}
   </div>
@@ -541,7 +565,7 @@ const avulsos = `
 const conds = `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">Condições</p>
-  <div class="conds">${P.condicoes.map(([k,v])=>`<div class="cond" ${rv()}><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
+  <div class="conds">${P.condicoes.map(([k,v])=>`<div ${rv(`cond hov`)}><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
 </div></section>`;
 
 const cta = `
@@ -559,6 +583,7 @@ const cta = `
 document.getElementById("app").innerHTML = hero + mani + difs + proc + packs + avulsos + conds + cta;
 
 /* Revelar ao rolar, descendo e subindo */
+document.querySelectorAll(".hov,.av-row:not(.h)").forEach(el=>{el.addEventListener("touchstart",()=>el.classList.add("tap"),{passive:true});["touchend","touchcancel"].forEach(ev=>el.addEventListener(ev,()=>setTimeout(()=>el.classList.remove("tap"),450),{passive:true}));});
 if(!PDF && "IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:.18,rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(el=>io.observe(el));
