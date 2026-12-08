@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
-<link rel="icon" href="/propostas/favicon.svg" type="image/svg+xml"><link rel="icon" href="/propostas/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/propostas/apple-touch-icon.png">
+<link rel="icon" href="/propostas/favicon-512.png?v=2" type="image/png" sizes="512x512"><link rel="icon" href="/propostas/favicon.ico?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/propostas/apple-touch-icon.png?v=2">
 <title>Tabela de serviços · AVDN Sports · Agnus Films</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Tabela de serviços · AVDN Sports · Agnus Films">
@@ -604,6 +604,8 @@ if(!PDF && "IntersectionObserver" in window){
     sound=true; v.muted=false; v.volume=1; const pr=v.play(); if(pr) pr.catch(()=>{ sound=false; v.muted=true; sync(); }); sync(); return true; };
   ["click","touchend","keydown"].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target!==v) unmute(); },{capture:true,passive:true}));
   v.addEventListener("click",()=>{ if(unmute()) return; userPaused=!userPaused; sync(); });
+  ["touchstart","pointerdown","scroll","wheel","mousemove"].forEach(ev=>window.addEventListener(ev,()=>{ if(v.paused&&visible&&!userPaused) v.play().catch(()=>{}); },{passive:true}));
+  v.addEventListener("canplay",sync,{once:true}); sync();
   if("IntersectionObserver" in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; sync(); },{threshold:.35}).observe(v);
   document.addEventListener("visibilitychange",sync); sync();
 })();
