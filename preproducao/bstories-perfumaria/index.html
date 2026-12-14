@@ -194,6 +194,23 @@ h2{font-size:clamp(30px,5vw,46px);line-height:1.02;font-weight:800;letter-spacin
 .lb-hint{background:#141414;padding-top:8px;font-size:11px;color:#77716b;text-align:center;padding:0 0 10px}
 @media (max-width:760px){.lb-stage{padding:0 8px}.lb-nav{top:auto;bottom:10px;transform:none}.lb-info .in{grid-template-columns:1fr}.lb-info{padding:14px 16px 18px;max-height:46vh;overflow:auto}}
 
+/* MATERIAIS */
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:28px}
+.mat{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s}
+.mat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,10,10,.08)}
+.mat.c1{background:#ece8e3}.mat.c2{background:#e9e2da}.mat.c3{background:#f3f1ee}
+.mat .media{background:var(--ink);aspect-ratio:4/5;position:relative;overflow:hidden}
+.mat video,.mat .media img{width:100%;height:100%;object-fit:contain;display:block;background:var(--ink)}
+.mat .media img{object-fit:cover;object-position:top}
+.mat .badge{position:absolute;left:10px;top:10px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--brand);padding:4px 8px;border-radius:6px;pointer-events:none}
+.mat .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mat h4{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.mat p{font-size:13.5px;color:var(--ink-2)}
+.mat .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.mat .acts a{font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none;background:var(--ink);color:#fff}
+.mat .acts a.ghost{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.sec-act{margin-top:16px}
+
 /* NICHO */
 .niche{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:28px}
 .ref{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -730,7 +747,53 @@ const PRE = {
     "Nº 614"
    ]
   ]
- }
+ },
+ "materiais_titulo": "Vídeos de (referência).",
+ "materiais_intro": "Os vídeos do Glauber Silva que definem o formato e as campanhas de perfume que definem a linguagem.",
+ "materiais": [
+  {
+   "tipo": "video",
+   "titulo": "Glauber Silva · Hyundai",
+   "texto": "Formato: pergunta para a câmera, \"vem comigo\" e um dado de credibilidade.",
+   "src": "media/mat/glauber-hyundai.mp4",
+   "poster": "media/mat/glauber-hyundai.jpg"
+  },
+  {
+   "tipo": "video",
+   "titulo": "Glauber Silva · Citroën",
+   "texto": "Formato: ritmo de corte e detalhes de produto.",
+   "src": "media/mat/glauber-citroen.mp4",
+   "poster": "media/mat/glauber-citroen.jpg"
+  },
+  {
+   "tipo": "video",
+   "titulo": "Mario Hernández",
+   "texto": "Nicho: o frasco como joia, luz recortada.",
+   "src": "media/mat/nicho-mario-hernandez.mp4",
+   "poster": "media/mat/nicho-mario-hernandez.jpg"
+  },
+  {
+   "tipo": "video",
+   "titulo": "Clas",
+   "texto": "Nicho: borrifo em câmera lenta, mãos e silhueta.",
+   "src": "media/mat/nicho-clas.mp4",
+   "poster": "media/mat/nicho-clas.jpg"
+  },
+  {
+   "tipo": "video",
+   "titulo": "Scentâme",
+   "texto": "Nicho: estante, gesto e pele.",
+   "src": "media/mat/nicho-scentame.mp4",
+   "poster": "media/mat/nicho-scentame.jpg"
+  },
+  {
+   "tipo": "video",
+   "titulo": "Lacoste",
+   "texto": "Nicho: o talento circulando na loja da marca.",
+   "src": "media/mat/nicho-lacoste.mp4",
+   "poster": "media/mat/nicho-lacoste.jpg"
+  }
+ ]
 };
 /* ================================================================= */
 
@@ -768,6 +831,11 @@ function render(P){
     <h2 class="rv">${it(P.visao.titulo)}</h2><p class="lead rv">${esc(P.visao.texto)}</p>
     <div class="pillars">${P.visao.pilares.map(([l,t,d],i)=>`<div class="pillar rv ${i==2?'dark':''}" style="transition-delay:${i*.08}s"><span class="label">${esc(l)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
   </div></section>`);
+  if(P.materiais&&P.materiais.length) h.push(`<section id="materiais"><div class="wrap"><span class="label sec-label rv">${esc(P.materiais_label||"Materiais")}</span><h2 class="rv">${it(P.materiais_titulo||"Roteiros e (referências).")}</h2>
+    ${P.materiais_intro?`<p class="lead rv">${esc(P.materiais_intro)}</p>`:''}
+    <div class="mats">${P.materiais.map((m,i)=>`<article class="mat rv c${i%3+1}"><div class="media">${m.tipo==="video"?`<video controls playsinline preload="none" poster="${esc(m.poster||'')}" src="${esc(m.src)}"></video>`:`<a href="${esc(m.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.capa||'')}" alt=""></a>`}<span class="badge">${m.tipo==="video"?"Vídeo":"PDF"}</span></div>
+      <div class="txt"><h4>${esc(m.titulo)}</h4>${m.texto?`<p>${esc(m.texto)}</p>`:''}<div class="acts">${m.tipo==="video"?`<a class="ghost" href="${esc(m.src)}" target="_blank" rel="noopener">Abrir em tela cheia</a>`:`<a href="${esc(m.src)}" target="_blank" rel="noopener">Abrir</a><a class="ghost" href="${esc(m.src)}" download>Baixar</a>`}</div></div></article>`).join('')}</div>
+  </div></section>`);
   if(P.atos.length) h.push(`<section id="roteiro"><div class="wrap"><span class="label sec-label rv">Roteiro em três atos</span><h2 class="rv">${it(P.roteiro_titulo||"O que ele fala e o que a gente mostra.")}</h2>
     ${P.roteiro_intro?`<p class="lead rv">${esc(P.roteiro_intro)}</p>`:''}
     <div class="editbar rv"><button class="ebtn" id="editBtn">Editar textos</button><button class="ebtn ghost" id="restore">Restaurar original</button><span class="note" id="editNote">Toque em “Editar textos”, escreva direto na página e toque em “Concluir”.</span></div>
@@ -798,6 +866,7 @@ function render(P){
   </div></section>`);
   if(P.ordem.length) h.push(`<section id="ordem"><div class="wrap"><span class="label sec-label rv">Ordem do dia</span><h2 class="rv">${it(P.ordem_titulo||"O dia de gravação.")}</h2>
     ${P.ordem_intro?`<p class="lead rv">${esc(P.ordem_intro)}</p>`:''}
+    <div class="sec-act rv"><button class="ebtn" data-edit="1">Editar horários e textos</button></div>
     <div class="timeline rv">${P.ordem.map(([t,a,b],i)=>`<div class="slot"><span class="h" data-k="ordem.${i}.h">${esc(t)}</span><div><h4 data-k="ordem.${i}.t">${esc(a)}</h4><p data-k="ordem.${i}.p">${esc(b)}</p></div></div>`).join('')}</div>
   </div></section>`);
   if(P.checklist.length) h.push(`<section id="checklist"><div class="wrap"><span class="label sec-label rv">Antes de gravar</span><h2 class="rv">Checklist.</h2>
@@ -806,7 +875,7 @@ function render(P){
   h.push(`<footer><div class="wrap"><p class="tag2 rv">Contando histórias que a <em>(flecha do tempo)</em> não pode apagar.</p>${LOGO}
     <div class="micro"><span>${esc(P.rodape)}</span><a href="https://www.instagram.com/agnus_films/">@agnus_films</a></div></div></footer>`);
   document.getElementById('app').innerHTML=h.join('');
-  const nav=[["visao","Visão geral"],["roteiro","Roteiro"],["shots","Shot list"],["nicho","Referências"],["ordem","Ordem do dia"],["checklist","Checklist"]].filter(([id])=>document.getElementById(id));
+  const nav=[["materiais","Materiais"],["visao","Visão geral"],["roteiro","Roteiro"],["shots","Shot list"],["nicho","Referências"],["ordem","Ordem do dia"],["checklist","Checklist"]].filter(([id])=>document.getElementById(id));
   document.getElementById('navlinks').innerHTML=nav.map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
 }
 
@@ -834,6 +903,7 @@ function setEdit(on){
   EDIT=on; document.body.classList.toggle('editing',on);
   document.querySelectorAll('[data-k]').forEach(el=>{ if(!on){ el.removeAttribute('contenteditable'); return; } try{ el.contentEditable="plaintext-only"; }catch(_){ el.contentEditable="true"; } if(el.contentEditable!=="plaintext-only") el.contentEditable="true"; });
   ['editBtn','editNav'].forEach(id=>{ const b=document.getElementById(id); if(b){ b.classList.toggle('on',on); b.textContent=on?"Concluir":(id==='editNav'?"Editar":"Editar textos"); } });
+  document.querySelectorAll('[data-edit]').forEach(b=>{ b.classList.toggle('on',on); b.textContent=on?"Concluir edição":"Editar horários e textos"; });
   if(!on){ save(); applyEdits(); toast("Textos salvos neste aparelho"); }
 }
 let LB=-1, LBF=0;
@@ -872,7 +942,7 @@ function bind(){
     const f=e.target.closest('.fbtn');
     if(f){ document.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x===f)); applyFilter(); return; }
     if(e.target.id==="viewBtn"){ const on=!document.body.classList.contains('compact'); document.body.classList.toggle('compact',on); e.target.textContent=on?"Cards completos":"Lista compacta"; try{localStorage.setItem(KEY+"-view",on?"c":"f")}catch(_){} return; }
-    if(e.target.id==="editBtn"||e.target.id==="editNav"){ setEdit(!EDIT); return; }
+    if(e.target.id==="editBtn"||e.target.id==="editNav"||e.target.dataset.edit){ setEdit(!EDIT); return; }
     if(e.target.id==="restore"){ if(confirm("Voltar todos os textos para a versão original?")){ S.e={}; save(); applyEdits(); toast("Textos originais restaurados"); } return; }
     if(EDIT&&e.target.closest('.chk')&&e.target.closest('[data-k]')){ e.preventDefault(); return; }
     if(e.target.id==="share"){
