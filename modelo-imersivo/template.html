@@ -139,6 +139,45 @@ footer{background:var(--night);color:#8f8a83;padding:48px 0}
 .foot .tag-line.sub{margin-top:8px;color:#8f8a83}
 .foot .r{text-align:right;font-size:11px;letter-spacing:.24em;text-transform:uppercase;line-height:2}
 .foot .r a{color:var(--brand);text-decoration:none;letter-spacing:.1em;text-transform:none;font-size:13px}
+/* NOVOS BLOCOS: troca, números, formulário, perguntas */
+.trade{margin-top:40px;border-radius:22px;overflow:hidden;background:var(--c1)}
+.trade-row{display:grid;grid-template-columns:1fr 40px 1fr;gap:12px;align-items:center;padding:20px 26px;border-bottom:1px solid #e4e0da;transition:background-color .3s ease}
+.trade-row:last-child{border-bottom:0}
+.trade-row.h{background:var(--night);color:#fff}.trade-row.h span{font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.trade-row.h span:last-child{color:var(--brand)}
+.trade-row .a{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(244,58,15,.55)}
+.trade-row .arr{color:var(--brand);font-size:20px;text-align:center}
+.trade-row .b{font-weight:700}
+.trade-row:not(.h):hover,.trade-row.tap{background:#fff}
+.trade .trade-row{opacity:0;transform:translateX(-16px);transition:opacity .55s ease calc(var(--j)*90ms + .2s),transform .55s ease calc(var(--j)*90ms + .2s),background-color .3s ease}
+.trade.in .trade-row{opacity:1;transform:none}
+.static .trade .trade-row{opacity:1;transform:none;transition:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.stat{border-radius:18px;padding:26px 22px;background:var(--night);color:#fff}
+.stat:nth-child(2){background:var(--brown)}.stat:nth-child(3){background:var(--brand)}.stat:nth-child(4){background:var(--sand);color:var(--ink)}
+.stat b{display:block;font-size:clamp(34px,4.4vw,50px);letter-spacing:-.03em;line-height:1}
+.stat span{display:block;margin-top:10px;font-size:14px;opacity:.85}
+.form{margin-top:40px;background:var(--c1);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form .f{display:flex;flex-direction:column;gap:6px}.form .f.full{grid-column:1/-1}
+.form label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #ddd7cf;border-radius:12px;padding:13px 14px;width:100%;transition:border-color .25s ease,box-shadow .25s ease}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(244,58,15,.15)}
+.form .send{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.form .send .btn{margin-top:0;border:0;cursor:pointer;font-family:inherit}
+.form .send .btn[disabled]{opacity:.6}
+.form .msg{font-size:14px;color:var(--ink-2)}
+.form .ok{grid-column:1/-1;text-align:center;padding:30px 10px}
+.form .ok b{display:block;font-size:26px;letter-spacing:-.02em}
+.form .ok p{color:var(--ink-2);margin-top:8px}
+.form .priv{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.faq{margin-top:36px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:24px;line-height:1;transition:transform .3s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink-2);margin-top:10px;max-width:70ch}
 /* REVELAR AO ROLAR (nos dois sentidos) */
 .rv{--d:calc(var(--i,0) * 90ms);opacity:0;transform:translateY(56px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d),transform .9s cubic-bezier(.2,.7,.2,1) var(--d),translate .35s ease,box-shadow .35s ease,background-color .35s ease,color .35s ease,border-color .35s ease}
 .rv.in{opacity:1;transform:none}
@@ -168,6 +207,8 @@ footer{background:var(--night);color:#8f8a83;padding:48px 0}
   .meta{grid-template-columns:1fr 1fr}
   .hero-foot .scroll,.hero-foot .legend{display:none}.hero-foot{justify-content:center}
   .grid3,.steps,.conds{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr;padding:24px 18px}
+  .trade-row{grid-template-columns:1fr;gap:4px;padding:16px 18px}.trade-row .arr{display:none}.trade-row.h{display:none}
   .today{grid-template-columns:1fr}.today .val{text-align:left}
   .pack{grid-template-columns:1fr}.pack-head{border-right:0;border-bottom:1px solid var(--line)}
   .av-row{grid-template-columns:1fr auto;padding:14px 18px}.av-row .d{display:none}.av-row.h{display:none}.av-row small{display:block}.line.q{flex-direction:column;gap:4px}.line.q span:last-child{align-self:flex-end}
@@ -213,7 +254,7 @@ const mani = `
   <p class="big">${P.manifesto.split(" ").map(w=>`<span class="w">${br(w)}</span>`).join(" ")}</p>
 </div></div></section>`;
 
-const difs = `
+const difs = !P.difs ? "" : `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">${esc(P.difs.label||"Por que a Agnus")}</p>
   <h2 ${rv()}>${br(P.difs.titulo)}</h2>
@@ -221,18 +262,18 @@ const difs = `
   <div class="grid3">${P.difs.cards.map(([k,t,d])=>`<div ${rv(`card hov`)}><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
 </div></section>`;
 
-const proc = `
+const proc = !P.proc ? "" : `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">${esc(P.proc.label||"Como funciona")}</p>
   <h2 ${rv()}>${br(P.proc.titulo)}</h2>
   <div class="steps">${P.proc.steps.map(([k,t,d])=>`<div ${rv(`step hov`)}><span class="label">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
   ${P.hoje?`<div ${rv(`today`)}>
     <div><span class="label">${esc(P.hoje.label||"Como está hoje")}</span><h3>${br(P.hoje.titulo)}</h3><p>${esc(P.hoje.texto)}</p></div>
-    <div class="val">${brl(P.hoje.valor)}<small>${U?`por ${esc(U.nome)} · ${brl(P.hoje.valor*U.n)} em ${U.n} ${esc(U.plural)}`:esc(P.hoje.sub||"")}</small></div>
+    <div class="val">${typeof P.hoje.valor==="number"?brl(P.hoje.valor):esc(P.hoje.valor)}<small>${U?`por ${esc(U.nome)} · ${brl(P.hoje.valor*U.n)} em ${U.n} ${esc(U.plural)}`:esc(P.hoje.sub||"")}</small></div>
   </div>`:""}
 </div></section>`;
 
-const packs = `
+const packs = !P.pacotes ? "" : `
 <section class="sec"><div class="wrap">
   <p class="label sl num rv">${esc(P.pacotesLabel||"Pacotes")}</p>
   <h2 ${rv()}>${br(P.pacotesTitulo)}</h2>
@@ -259,9 +300,9 @@ const avulsos = !P.avulsos ? "" : `
   </div>
 </div></section>`;
 
-const conds = `
+const conds = !P.condicoes ? "" : `
 <section class="sec"><div class="wrap">
-  <p class="label sl num rv">Condições</p>
+  <p class="label sl num rv">${esc(P.condicoesLabel||"Condições")}</p>${P.condicoesTitulo?`<h2 ${rv()}>${br(P.condicoesTitulo)}</h2>`:""}
   <div class="conds">${P.condicoes.map(([k,v])=>`<div ${rv(`cond hov`)}><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>
   ${P.validade?`<p ${rv(`pnote`)}><b style="color:var(--brand)">${esc(P.validade)}</b></p>`:""}
 </div></section>`;
@@ -271,14 +312,56 @@ const cta = `
   <p class="label num">Próximo passo</p>
   <h2>${br(P.cta.titulo)}</h2>
   <p>${br(P.cta.sub)}</p>
-  <a class="btn" href="https://www.instagram.com/agnus_films/" target="_blank" rel="noopener">Conheça nosso Instagram</a>
+  ${P.cta.link&&P.cta.link.startsWith("#")?`<a class="btn" href="${esc(P.cta.link)}">${esc(P.cta.botao||"Saiba mais")}</a>`:`<a class="btn" href="${esc(P.cta.link||"https://www.instagram.com/agnus_films/")}" target="_blank" rel="noopener">${esc(P.cta.botao||"Conheça nosso Instagram")}</a>`}
 </div></div></section>
 <footer><div class="wrap foot">
   <div>${LOGO}<p class="tag-line">Eternizando instantes em memórias</p><p class="tag-line sub">Filmes · Marcas · Memórias</p></div>
   <div class="r">The Story Company<br>Produtora audiovisual<br>Brasília // BSB // Brasil<br><a href="https://www.instagram.com/agnus_films/" target="_blank" rel="noopener">@agnus_films</a></div>
 </div></footer>`;
 
-document.getElementById("app").innerHTML = hero + mani + difs + proc + packs + avulsos + conds + cta;
+
+const trade = !P.troca ? "" : `
+<section class="sec"><div class="wrap">
+  <p class="label sl num rv">${esc(P.troca.label||"O que muda")}</p>
+  <h2 ${rv()}>${br(P.troca.titulo)}</h2>
+  ${P.troca.lead?`<p ${rv(`lead`)}>${esc(P.troca.lead)}</p>`:""}
+  <div ${rv(`trade`)}>
+    <div class="trade-row h"><span>${esc(P.troca.de||"Antes")}</span><span></span><span>${esc(P.troca.para||"Com a Agnus")}</span></div>
+    ${P.troca.linhas.map(([a,b],j)=>`<div class="trade-row" style="--j:${j}"><span class="a">${esc(a)}</span><span class="arr">→</span><span class="b">${esc(b)}</span></div>`).join("")}
+  </div>
+</div></section>`;
+const stats = !P.numeros ? "" : `
+<section class="sec"><div class="wrap">
+  <p class="label sl num rv">${esc(P.numeros.label||"Em números")}</p>
+  <h2 ${rv()}>${br(P.numeros.titulo)}</h2>
+  <div class="stats">${P.numeros.itens.map(([n,t])=>`<div ${rv(`stat hov`)}><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+</div></section>`;
+const FF = P.formulario;
+const fld = f => { const req=f.obrig?" required":""; const id="f_"+f.id;
+  const inp = f.tipo==="select" ? `<select id="${id}" name="${f.id}"${req}><option value="">Selecione</option>${f.opcoes.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`
+    : f.tipo==="textarea" ? `<textarea id="${id}" name="${f.id}"${req} placeholder="${esc(f.ph||"")}"></textarea>`
+    : `<input id="${id}" name="${f.id}" type="${f.tipo||"text"}"${req} placeholder="${esc(f.ph||"")}"${f.tipo==="tel"?' inputmode="tel"':""}>`;
+  return `<div class="f${f.full?" full":""}"><label for="${id}">${esc(f.rotulo)}${f.obrig?" *":""}</label>${inp}</div>`; };
+const form = !FF ? "" : `
+<section class="sec" id="inscricao"><div class="wrap">
+  <p class="label sl num rv">${esc(FF.label||"Inscrição")}</p>
+  <h2 ${rv()}>${br(FF.titulo)}</h2>
+  ${FF.lead?`<p ${rv(`lead`)}>${esc(FF.lead)}</p>`:""}
+  <form ${rv(`form`)} id="leadform" novalidate>
+    ${FF.campos.map(fld).join("")}
+    <div class="send"><button class="btn" type="submit">${esc(FF.botao||"Enviar")}</button><span class="msg" id="fmsg"></span></div>
+    <p class="priv">${esc(FF.privacidade||"Seus dados ficam só com a Agnus e são usados apenas para falar com você sobre esta inscrição.")}</p>
+  </form>
+</div></section>`;
+const faq = !P.perguntas ? "" : `
+<section class="sec"><div class="wrap">
+  <p class="label sl num rv">${esc(P.perguntasLabel||"Perguntas")}</p>
+  ${P.perguntasTitulo?`<h2 ${rv()}>${br(P.perguntasTitulo)}</h2>`:""}
+  <div ${rv(`faq`)}>${P.perguntas.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>`;
+const BLOCOS = {difs, proc, packs, avulsos, conds, troca:trade, numeros:stats, formulario:form, perguntas:faq};
+const ORDEM = P.ordem || ["difs","proc","packs","avulsos","conds"];
+document.getElementById("app").innerHTML = hero + mani + ORDEM.map(k=>BLOCOS[k]||"").join("") + cta;
 
 /* Divide títulos e textos em palavras para revelar uma a uma */
 function splitWords(el){ let k=0;
@@ -293,11 +376,34 @@ function splitWords(el){ let k=0;
 }
 if(!PDF) document.querySelectorAll(".sec h2, .sec .lead, .cta-card h2, .cta-card > p, .hero h1, .hero .proj").forEach(el=>{ if(!el.classList.contains("rv")) el.classList.add("rv"); splitWords(el); });
 /* Revelar ao rolar, descendo e subindo */
-document.querySelectorAll(".hov,.av-row:not(.h)").forEach(el=>{el.addEventListener("touchstart",()=>el.classList.add("tap"),{passive:true});["touchend","touchcancel"].forEach(ev=>el.addEventListener(ev,()=>setTimeout(()=>el.classList.remove("tap"),450),{passive:true}));});
+document.querySelectorAll(".hov,.av-row:not(.h),.trade-row:not(.h)").forEach(el=>{el.addEventListener("touchstart",()=>el.classList.add("tap"),{passive:true});["touchend","touchcancel"].forEach(ev=>el.addEventListener(ev,()=>setTimeout(()=>el.classList.remove("tap"),450),{passive:true}));});
 if(!PDF && "IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:.18,rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 } else document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+
+
+/* Formulário de inscrição: grava no Supabase (se configurado); senão envia por e-mail */
+(function(){ const f=document.getElementById("leadform"); if(!f||!FF) return; const msg=document.getElementById("fmsg");
+  f.addEventListener("submit", async e=>{ e.preventDefault();
+    const dados={}; let falta=null;
+    FF.campos.forEach(c=>{ const el=f.elements[c.id]; const v=(el.value||"").trim(); dados[c.rotulo]=v; if(c.obrig&&!v&&!falta) falta=el; });
+    if(falta){ msg.textContent="Preencha os campos com *."; falta.focus(); return; }
+    const btn=f.querySelector("button"); btn.disabled=true; msg.textContent="Enviando…";
+    const origem=FF.origem||location.pathname; let ok=false;
+    const SB_URL=FF.supabaseUrl, SB_KEY=FF.supabaseKey||"";
+    if(SB_URL && SB_KEY && SB_KEY.indexOf("__")<0){ try{
+      const r=await fetch(SB_URL+"/rest/v1/rpc/le_inscrever",{method:"POST",headers:Object.assign({"apikey":SB_KEY,"Content-Type":"application/json"},SB_KEY.startsWith("eyJ")?{"Authorization":"Bearer "+SB_KEY}:{}),body:JSON.stringify({origem,dados})});
+      ok=r.ok; }catch(_){} }
+    if(!ok && FF.email){ try{
+      const r=await fetch("https://formsubmit.co/ajax/"+FF.email,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:(FF.assunto||"Nova inscrição")+" · "+(dados[FF.campos[1]?.rotulo]||""),_template:"table",_captcha:"false",Origem:origem},dados))});
+      ok=r.ok; }catch(_){} }
+    if(!ok && FF.email){ const corpo=Object.entries(dados).map(([k,v])=>k+": "+v).join("\n");
+      location.href="mailto:"+FF.email+"?subject="+encodeURIComponent(FF.assunto||"Inscrição")+"&body="+encodeURIComponent(corpo); ok=true; }
+    if(ok){ f.innerHTML=`<div class="ok"><b>${br(FF.sucesso||"Inscrição recebida.")}</b><p>${esc(FF.sucessoSub||"")}</p></div>`; }
+    else { btn.disabled=false; msg.textContent="Não deu certo agora. Tente de novo em instantes."; }
+  });
+})();
 
 /* Manifesto: as palavras acendem conforme a rolagem */
 (function(){ if(PDF) return; const m=document.getElementById("mani"); const ws=[...m.querySelectorAll(".w")];

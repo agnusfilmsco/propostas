@@ -19,3 +19,14 @@ hover/toque nas caixas. `?pdf=1` mostra tudo estático para gerar o PDF em uma p
 - `pacotesLabel`, `pacotesLead`, `pacotesNota`; em cada pacote `rotulo` ("Opção 1"), `best` (selo), `rodape` ("R$ 562,50 por vídeo").
 - `avulsos`, `avulsosTitulo`: tabela de serviços avulsos.
 - `validade`.
+
+## Blocos extras (desde 15/12/2026, primeiro uso: agnus-inside/)
+- `ordem`: lista com a ordem dos blocos depois do manifesto. Padrão: difs, proc, packs, avulsos, conds.
+  Opções: `difs`, `troca`, `numeros`, `proc`, `packs`, `avulsos`, `conds`, `formulario`, `perguntas`.
+- `troca`: "Antes → Com a Agnus" (`linhas: [[antes, depois]]`, `de`, `para`).
+- `numeros`: 4 números grandes coloridos (`itens: [[número, texto]]`).
+- `formulario`: lista de espera/inscrição. Grava no Supabase (`supabaseUrl` + `supabaseKey`, função `le_inscrever`,
+  SQL em `agnus-inside/_servidor/lista-espera.sql`); sem chave, envia por e-mail (FormSubmit para `email`) e, se falhar, abre o e-mail do aparelho.
+- `perguntas`: perguntas frequentes em sanfona.
+- `hoje.valor` aceita texto (ex.: "3 vagas"); `cta.link` com "#..." vira botão para a própria página.
+- `difs`, `proc`, `pacotes`, `condicoes` são opcionais.
