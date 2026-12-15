@@ -1,12 +1,12 @@
 {
- "_title": "Agnus Inside · Turma fundadora · Agnus Films",
- "_desc": "Sua marca com um time audiovisual inteiro pensando por ela. 3 vagas.",
- "rotulo": "Turma fundadora",
- "ano": "2027",
- "preparada": "Comunicação completa · 3 vagas",
- "cliente": "AGNUS INSIDE",
- "projeto": "Sua marca com um time audiovisual\ninteiro pensando por ela.",
- "meta": [
+ "nav": "Turma fundadora · 2027",
+ "reel": {
+  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
+  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
+ },
+ "kicker": "Comunicação completa · 3 vagas",
+ "sub": "Sua marca com um time audiovisual\ninteiro pensando por ela.",
+ "specs": [
   [
    "Vagas",
    "3 marcas"
@@ -17,171 +17,19 @@
   ],
   [
    "Seu tempo",
-   "Cerca de 2h por mês"
-  ]
- ],
- "reel": {
-  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
-  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
- },
- "palavras": [
-  "Estratégia",
-  "Conteúdo",
-  "Presença",
-  "Constância",
-  "Eternizando instantes em memórias"
- ],
- "manifesto": "Você não abriu sua empresa para pensar em post. Enquanto você cuida do negócio, um time inteiro pensa, grava, edita e publica a comunicação da sua marca. Você aprova. A gente faz acontecer.",
- "ordem": [
-  "difs",
-  "troca",
-  "numeros",
-  "proc",
-  "conds",
-  "formulario",
-  "perguntas"
- ],
- "difs": {
-  "label": "O método",
-  "titulo": "Por quê, como\ne {para onde}.",
-  "lead": "Antes de gravar qualquer coisa, a gente entende o seu momento. A produção vem depois, sempre a serviço de um objetivo.",
-  "cards": [
-   [
-    "Por quê",
-    "Ser visto do jeito certo",
-    "O diagnóstico mostra quem você quer atrair, o que te diferencia e onde a sua comunicação trava hoje."
-   ],
-   [
-    "Como",
-    "Um time que pensa e executa",
-    "Conceito, referências, roteiro, captação, edição, legenda, capa e agendamento, feitos por quem filma marcas desde 2020."
-   ],
-   [
-    "Para onde",
-    "Metas claras para o ciclo",
-    "Objetivo definido no início e acompanhado toda semana: alcance, seguidores certos, conversas e posicionamento."
-   ]
-  ]
- },
- "troca": {
-  "label": "O que sai da sua mesa",
-  "titulo": "Antes, era você.\nAgora, é o {time}.",
-  "de": "Antes",
-  "para": "Com a Agnus Inside",
-  "linhas": [
-   [
-    "Pensar o que postar toda semana",
-    "Calendário do mês pronto, você só aprova"
-   ],
-   [
-    "Gravar no improviso, quando sobra tempo",
-    "Uma manhã de gravação por mês, com equipe, luz e direção"
-   ],
-   [
-    "Editar, legendar e escolher capa à noite",
-    "Vídeos editados, legenda escrita e capa escolhida"
-   ],
-   [
-    "Postar quando lembra",
-    "Publicações agendadas no melhor dia e horário"
-   ],
-   [
-    "Não saber se está funcionando",
-    "Relatório toda semana e reunião de resultado todo mês"
-   ],
-   [
-    "Coordenar várias pessoas e fornecedores",
-    "Um único time responsável por tudo"
-   ]
-  ]
- },
- "numeros": {
-  "label": "Todo mês",
-  "titulo": "O que a sua marca\nrecebe {todo mês}.",
-  "itens": [
-   [
-    "8 a 12",
-    "vídeos editados, entre gravação com equipe e conteúdo do dia a dia"
-   ],
-   [
-    "4",
-    "carrosséis com fotos da sua marca"
-   ],
-   [
-    "4",
-    "relatórios semanais e 1 reunião de resultado"
-   ],
-   [
-    "~2h",
-    "do seu mês, para alinhar e aprovar"
-   ]
-  ]
- },
- "proc": {
-  "label": "Como funciona",
-  "titulo": "Do diagnóstico\nao {resultado}.",
-  "steps": [
-   [
-    "Semana 1",
-    "Diagnóstico",
-    "Imersão no seu negócio, no seu público e no seu momento. Saímos com objetivo, conceito e referências visuais."
-   ],
-   [
-    "Todo mês",
-    "Estratégia",
-    "Pautas, roteiros e calendário do mês, apresentados numa reunião para você aprovar."
-   ],
-   [
-    "Todo mês",
-    "Produção",
-    "Meia diária de foto e vídeo com a equipe, mais o que você grava no celular no dia a dia."
-   ],
-   [
-    "Toda semana",
-    "Publicação",
-    "Edição, legenda, capa e agendamento. Relatório semanal e ajuste de rota quando precisar."
-   ]
-  ]
- },
- "hoje": {
-  "label": "Turma fundadora",
-  "titulo": "3 marcas, 3 meses,\numa condição que não se repete.",
-  "texto": "Estamos abrindo o Agnus Inside para três marcas parceiras. Em troca da condição de fundador, a sua marca vira case: números abertos e a história contada no fim do ciclo.",
-  "valor": "3 vagas",
-  "sub": "Inscrições analisadas uma a uma"
- },
- "condicoesLabel": "A vaga",
- "condicoesTitulo": "Como funciona\na {turma fundadora}.",
- "condicoes": [
-  [
-   "Ciclo mínimo",
-   "3 meses. É o tempo para a estratégia ganhar tração e virar resultado."
+   "~2h por mês"
   ],
   [
-   "Condição de fundador",
-   "Valor especial nos 3 primeiros meses, definido depois do diagnóstico."
-  ],
-  [
-   "Contrapartida",
-   "A sua marca vira case da Agnus, com os números abertos e um depoimento no fim do ciclo."
-  ],
-  [
-   "Tráfego pago",
-   "Opcional. Dá para incluir a gestão de anúncios no Instagram e no Google desde o início."
+   "Base",
+   "Brasília · desde 2020"
   ]
  ],
- "formulario": {
-  "label": "Lista de espera",
-  "titulo": "Quer uma das\n{3 vagas}?",
-  "lead": "Conte um pouco sobre a sua marca. A gente analisa cada inscrição e chama para uma conversa quem tem o perfil da turma.",
-  "origem": "agnus-inside",
-  "email": "agnusfilmsco@gmail.com",
-  "assunto": "Agnus Inside · nova inscrição",
-  "supabaseUrl": "https://qidcvwfwjcihfuwoallh.supabase.co",
-  "supabaseKey": "__SB_KEY__",
-  "botao": "Quero entrar na lista",
-  "sucesso": "Inscrição {recebida}.",
-  "sucessoSub": "A gente analisa e te chama no WhatsApp em até 2 dias úteis.",
+ "gate": {
+  "titulo": "Antes de entrar,\nme conta quem é você.",
+  "texto": "Leva 20 segundos. Depois a página inteira se abre.",
+  "botao": "Entrar",
+  "sucesso": "Bem-vindo ao {Inside}.",
+  "sucessoSub": "Role para entender como funciona. A etapa 02 está no fim da página.",
   "campos": [
    {
     "id": "nome",
@@ -205,7 +53,133 @@
     "obrig": true,
     "tipo": "tel",
     "ph": "(61) 9 0000-0000"
-   },
+   }
+  ]
+ },
+ "strips": [
+  "3 vagas · turma fundadora",
+  "Estratégia · produção · publicação",
+  "Brasília · 2027 · agnusfilm.com.br"
+ ],
+ "manifesto": "Você não abriu sua empresa para pensar em post. Enquanto você cuida do *negócio, um time inteiro pensa, grava, edita e publica a comunicação da sua marca. Você *aprova. A gente faz *acontecer.",
+ "metodo": {
+  "titulo": "Por quê.\nComo.\n{Para onde.}",
+  "itens": [
+   [
+    "01",
+    "Diagnóstico",
+    "Por quê",
+    "Imersão no seu negócio, no seu público e no seu momento. Entendemos onde a comunicação trava hoje."
+   ],
+   [
+    "02",
+    "Estratégia",
+    "Para onde",
+    "Objetivo do ciclo, conceito, referências visuais e calendário. Metas claras, acompanhadas toda semana."
+   ],
+   [
+    "03",
+    "Produção",
+    "Como",
+    "Meia diária de foto e vídeo por mês com equipe, luz e direção, mais o que você grava no dia a dia."
+   ],
+   [
+    "04",
+    "Publicação",
+    "Como",
+    "Edição, legenda, capa, melhor dia e horário. Você aprova, a gente publica."
+   ],
+   [
+    "05",
+    "Resultado",
+    "Para onde",
+    "Relatório toda semana e reunião de resultado todo mês, com ajuste de rota quando precisar."
+   ]
+  ]
+ },
+ "servicos": {
+  "titulo": "O que entra",
+  "itens": [
+   [
+    "Diagnóstico\ne estratégia",
+    "Imersão total no universo da sua marca. Saímos com objetivo, conceito, referências e o calendário de cada mês."
+   ],
+   [
+    "Produção\naudiovisual",
+    "Uma manhã de gravação por mês com filmmaker e fotógrafo. De 8 a 12 vídeos editados e as fotos da sua marca."
+   ],
+   [
+    "Social\nmedia",
+    "Legenda, capa, carrosséis, melhor dia e horário. Tudo agendado para você não precisar lembrar."
+   ],
+   [
+    "Relatório\ne rota",
+    "4 relatórios semanais e 1 reunião de resultado por mês. Você sabe o que está funcionando."
+   ],
+   [
+    "Tráfego\npago",
+    "Opcional. Gestão de anúncios no Instagram e no Google desde o início, com a verba paga direto às plataformas."
+   ]
+  ]
+ },
+ "troca": {
+  "titulo": "Antes, era você.\nAgora, é o {time}.",
+  "linhas": [
+   [
+    "Pensar o que postar toda semana",
+    "Calendário do mês pronto, você só aprova"
+   ],
+   [
+    "Gravar no improviso, quando sobra tempo",
+    "Uma manhã de gravação por mês, com equipe"
+   ],
+   [
+    "Editar, legendar e escolher capa à noite",
+    "Vídeos editados, legenda escrita e capa escolhida"
+   ],
+   [
+    "Postar quando lembra",
+    "Publicações agendadas no melhor dia e horário"
+   ],
+   [
+    "Não saber se está funcionando",
+    "Relatório toda semana e reunião todo mês"
+   ],
+   [
+    "Coordenar várias pessoas",
+    "Um único time responsável por tudo"
+   ]
+  ]
+ },
+ "turma": {
+  "titulo": "3 marcas.\n3 meses.\n{Uma vez só.}",
+  "texto": "Estamos abrindo o Agnus Inside para três marcas parceiras. Em troca da condição de fundador, a sua marca vira case: números abertos e a história contada no fim do ciclo.",
+  "conds": [
+   [
+    "Ciclo mínimo",
+    "3 meses. O tempo para a estratégia ganhar tração e virar resultado."
+   ],
+   [
+    "Condição de fundador",
+    "Valor especial nos 3 primeiros meses, definido depois do diagnóstico."
+   ],
+   [
+    "Contrapartida",
+    "Sua marca vira case da Agnus, com números abertos e um depoimento."
+   ],
+   [
+    "Tráfego pago",
+    "Opcional, para Instagram e Google, desde o início."
+   ]
+  ]
+ },
+ "etapa2": {
+  "titulo": "Quer uma das\n{3 vagas}?",
+  "texto": "Agora conta da sua marca. A gente analisa cada inscrição e chama para uma conversa quem tem o perfil da turma.",
+  "botao": "Enviar inscrição",
+  "sucesso": "Inscrição {recebida}.",
+  "sucessoSub": "A gente analisa e te chama no WhatsApp em até 2 dias úteis.",
+  "campos": [
    {
     "id": "email",
     "rotulo": "E-mail",
@@ -215,6 +189,7 @@
     "id": "segmento",
     "rotulo": "Segmento",
     "tipo": "select",
+    "obrig": true,
     "opcoes": [
      "Imobiliário / incorporadora",
      "Saúde",
@@ -239,6 +214,16 @@
     ]
    },
    {
+    "id": "redes",
+    "rotulo": "Quem cuida das redes hoje?",
+    "tipo": "select",
+    "opcoes": [
+     "Ninguém / eu mesmo",
+     "Alguém do time",
+     "Uma agência ou freelancer"
+    ]
+   },
+   {
     "id": "trafego",
     "rotulo": "Interesse em tráfego pago",
     "tipo": "select",
@@ -246,6 +231,17 @@
      "Sim, desde o início",
      "Talvez mais pra frente",
      "Não"
+    ]
+   },
+   {
+    "id": "inicio",
+    "rotulo": "Quando quer começar?",
+    "tipo": "select",
+    "opcoes": [
+     "Janeiro",
+     "Fevereiro",
+     "Março",
+     "Ainda não sei"
     ]
    },
    {
@@ -257,8 +253,7 @@
    }
   ]
  },
- "perguntasLabel": "Perguntas",
- "perguntasTitulo": "Antes de você\n{se inscrever}.",
+ "privacidade": "Seus dados ficam só com a Agnus e são usados apenas para falar com você sobre esta inscrição.",
  "perguntas": [
   [
    "Quanto tempo vou gastar por mês?",
@@ -285,10 +280,11 @@
    "Uma produtora audiovisual de Brasília, desde 2020. The Story Company: filmes, marcas e memórias."
   ]
  ],
- "cta": {
-  "titulo": "Sua marca merece\num time {inteiro}.",
-  "sub": "As vagas são limitadas a três marcas.\nInscreva-se e a gente te chama para conversar.",
-  "botao": "Quero minha vaga",
-  "link": "#inscricao"
+ "fim": "Sua marca<br>merece um time<br><span class=\"o\">inteiro.</span>",
+ "envio": {
+  "origem": "agnus-inside",
+  "email": "agnusfilmsco@gmail.com",
+  "supabaseUrl": "https://qidcvwfwjcihfuwoallh.supabase.co",
+  "supabaseKey": "__SB_KEY__"
  }
 }
