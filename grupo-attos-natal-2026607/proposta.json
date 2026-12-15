@@ -1,0 +1,152 @@
+{
+ "_title": "Proposta · Grupo Attos · Filme de Natal · Agnus Films",
+ "_desc": "Filme de Natal 2026: o que é o Natal para você?",
+ "rotulo": "Proposta comercial",
+ "ano": "2026",
+ "preparada": "Proposta preparada para",
+ "cliente": "GRUPO ATTOS",
+ "projeto": "Filme de Natal 2026\nO que é o Natal para você?",
+ "meta": [
+  [
+   "Formato",
+   "Institucional humanizado · 1min30 a 2min"
+  ],
+  [
+   "Participantes",
+   "5 colaboradores"
+  ],
+  [
+   "Captação",
+   "Até 6h · 2 câmeras"
+  ]
+ ],
+ "reel": {
+  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
+  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
+ },
+ "palavras": [
+  "Lembrança",
+  "Família",
+  "Fé",
+  "Gratidão",
+  "Eternizando instantes em memórias"
+ ],
+ "manifesto": "O Natal tem um significado diferente para cada pessoa. A gente vai buscar essas histórias com calma, luz aconchegante e a câmera perto, para que a mensagem do Grupo Attos venha de quem faz o grupo existir.",
+ "ordem": [
+  "difs",
+  "proc",
+  "packs",
+  "conds"
+ ],
+ "difs": {
+  "label": "Como vamos contar",
+  "titulo": "Cinco histórias,\numa {mensagem}.",
+  "lead": "Depoimentos espontâneos, conduzidos por quem dirige e entrevista ao mesmo tempo, para cada pessoa se sentir à vontade.",
+  "cards": [
+   [
+    "01",
+    "Entrevista conduzida",
+    "A direção faz as perguntas e aprofunda cada lembrança, sem fala decorada."
+   ],
+   [
+    "02",
+    "Duas câmeras",
+    "Plano fechado para a emoção e plano aberto para o ambiente, nos 5 depoimentos."
+   ],
+   [
+    "03",
+    "Luz aconchegante",
+    "Iluminação e áudio pensados para o clima intimista que o roteiro pede."
+   ],
+   [
+    "04",
+    "Bastidores na abertura",
+    "Chegada, microfone, preparação: o filme começa antes da primeira pergunta."
+   ],
+   [
+    "05",
+    "Mensagem final",
+    "O quinto colaborador fala direto para a câmera os votos do Grupo Attos."
+   ],
+   [
+    "06",
+    "Edição que intercala",
+    "As respostas viram uma narrativa contínua, com trilha instrumental e a assinatura do grupo no fim."
+   ]
+  ]
+ },
+ "proc": {
+  "titulo": "Do alinhamento\nà {entrega}.",
+  "steps": [
+   [
+    "Antes",
+    "Alinhamento",
+    "Reunião para conhecer os 5 colaboradores, o local e o horário da gravação."
+   ],
+   [
+    "No dia",
+    "Gravação",
+    "Até 6h no set com direção, 2 câmeras, luz e áudio. Cerca de 45 min por colaborador."
+   ],
+   [
+    "Depois",
+    "Edição",
+    "Depoimentos intercalados, trilha, cor e a assinatura do Grupo Attos."
+   ],
+   [
+    "Entrega",
+    "Pronto para o Natal",
+    "Arquivo por link, pronto para publicar."
+   ]
+  ]
+ },
+ "pacotesLabel": "Investimento",
+ "pacotesTitulo": "O investimento\ndo {filme}.",
+ "pacotesLead": "O valor de cada parte do projeto. O total já tem impostos inclusos.",
+ "pacotes": [
+  {
+   "rotulo": "Proposta",
+   "nome": "Filme de Natal",
+   "desc": "1 filme de 1min30 a 2min com os depoimentos dos 5 colaboradores.",
+   "itens": [
+    [
+     "Pré-produção, reunião e direção das entrevistas",
+     850
+    ],
+    [
+     "Captação com 2 câmeras, luz e áudio (até 6h)",
+     1550
+    ],
+    [
+     "Edição dos depoimentos, trilha e cor",
+     1350
+    ]
+   ],
+   "rodape": "Impostos inclusos"
+  }
+ ],
+ "pacotesNota": "O espaço da gravação e os elementos natalinos de cenário ficam com o Grupo Attos.",
+ "condicoes": [
+  [
+   "Pagamento",
+   "50% na aprovação e 50% na entrega, com nota fiscal."
+  ],
+  [
+   "Aprovações",
+   "Aprovação da trilha e 2 rodadas de ajuste no filme."
+  ],
+  [
+   "Entrega",
+   "Arquivo final por link de download, pronto para publicar."
+  ],
+  [
+   "Direitos de uso",
+   "Licença total do filme para o Grupo Attos, sem restrição de prazo ou mídia."
+  ]
+ ],
+ "validade": "Proposta válida por 7 dias",
+ "cta": {
+  "titulo": "Vamos contar\no {Natal} do Grupo Attos?",
+  "sub": "Confirme a proposta e a gente agenda a gravação.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
+ }
+}

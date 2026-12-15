@@ -1,0 +1,152 @@
+{
+ "_title": "Proposta · Grupo Attos · Filme de Ano Novo · Agnus Films",
+ "_desc": "Filme de Ano Novo 2027: o que foi 2026 para você?",
+ "rotulo": "Proposta comercial",
+ "ano": "2026",
+ "preparada": "Proposta preparada para",
+ "cliente": "GRUPO ATTOS",
+ "projeto": "Filme de Ano Novo 2027\nO que foi 2026 para você?",
+ "meta": [
+  [
+   "Formato",
+   "Institucional humanizado · até 2 min"
+  ],
+  [
+   "Participantes",
+   "3 colaboradores e familiares"
+  ],
+  [
+   "Captação",
+   "Até 6h · 2 câmeras"
+  ]
+ ],
+ "reel": {
+  "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
+  "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
+ },
+ "palavras": [
+  "Conquista",
+  "Superação",
+  "Família",
+  "Sonhos",
+  "Eternizando instantes em memórias"
+ ],
+ "manifesto": "Algumas conquistas estão nos resultados. Outras estão em casa, esperando um abraço. A gente vai registrar o momento em que essas duas coisas se encontram, sem ensaio e sem segunda chance.",
+ "ordem": [
+  "difs",
+  "proc",
+  "packs",
+  "conds"
+ ],
+ "difs": {
+  "label": "Como vamos contar",
+  "titulo": "Três histórias,\numa {surpresa}.",
+  "lead": "O roteiro pede espontaneidade. Nosso trabalho é estar no lugar certo, com a câmera certa, no segundo em que a família entra.",
+  "cards": [
+   [
+    "01",
+    "Entrevista que conduz",
+    "A direção leva cada colaborador da conquista do ano até a pessoa que esteve ao lado dele."
+   ],
+   [
+    "02",
+    "Surpresa sem repetição",
+    "Duas câmeras cobrem a reação e a chegada da família ao mesmo tempo. Não existe grava de novo."
+   ],
+   [
+    "03",
+    "Abertura na rotina",
+    "O filme começa com o colaborador trabalhando, antes de ser chamado para a entrevista."
+   ],
+   [
+    "04",
+    "Luz e áudio de cinema",
+    "Clima documental, falas limpas e cada pausa registrada."
+   ],
+   [
+    "05",
+    "Encontros intercalados",
+    "Os 3 momentos viram uma narrativa só, com trilha que cresce até o fim."
+   ],
+   [
+    "06",
+    "Narração e assinatura",
+    "A mensagem do Grupo Attos sobre as imagens das famílias, fechando com a identidade do grupo."
+   ]
+  ]
+ },
+ "proc": {
+  "titulo": "Do alinhamento\nà {entrega}.",
+  "steps": [
+   [
+    "Antes",
+    "Alinhamento",
+    "Reunião para entender as 3 histórias e combinar horários e a chegada das famílias."
+   ],
+   [
+    "No dia",
+    "Gravação",
+    "Até 6h no set com direção, 2 câmeras, luz e áudio."
+   ],
+   [
+    "Depois",
+    "Edição",
+    "Depoimentos e surpresas intercalados, narração, trilha e cor."
+   ],
+   [
+    "Entrega",
+    "Pronto para 2027",
+    "Arquivo por link, pronto para publicar na virada."
+   ]
+  ]
+ },
+ "pacotesLabel": "Investimento",
+ "pacotesTitulo": "O investimento\ndo {filme}.",
+ "pacotesLead": "O valor de cada parte do projeto. O total já tem impostos inclusos.",
+ "pacotes": [
+  {
+   "rotulo": "Proposta",
+   "nome": "Filme de Ano Novo",
+   "desc": "1 filme de até 2 min com os 3 colaboradores e a surpresa das famílias.",
+   "itens": [
+    [
+     "Pré-produção, reunião e direção das entrevistas",
+     900
+    ],
+    [
+     "Captação com 2 câmeras, luz e áudio (até 6h)",
+     1550
+    ],
+    [
+     "Edição, narração, trilha e cor",
+     1450
+    ]
+   ],
+   "rodape": "Impostos inclusos"
+  }
+ ],
+ "pacotesNota": "Ficam com o Grupo Attos: a escolha dos 3 colaboradores, o contato e o consentimento dos familiares, a chegada deles no horário combinado e a locução da narração.",
+ "condicoes": [
+  [
+   "Pagamento",
+   "50% na aprovação e 50% na entrega, com nota fiscal."
+  ],
+  [
+   "Aprovações",
+   "Aprovação da trilha e da narração, e 2 rodadas de ajuste no filme."
+  ],
+  [
+   "Entrega",
+   "Arquivo final por link de download, pronto para publicar."
+  ],
+  [
+   "Direitos de uso",
+   "Licença total do filme para o Grupo Attos, sem restrição de prazo ou mídia."
+  ]
+ ],
+ "validade": "Proposta válida por 7 dias",
+ "cta": {
+  "titulo": "Vamos fechar 2026\ncom {essas histórias}?",
+  "sub": "Confirme a proposta e a gente agenda a gravação.\nEnquanto isso, veja mais do nosso trabalho no Instagram."
+ }
+}
