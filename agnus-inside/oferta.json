@@ -301,7 +301,8 @@
   "email": "agnusfilmsco@gmail.com",
   "supabaseUrl": "https://qidcvwfwjcihfuwoallh.supabase.co",
   "supabaseKey": "__SB_KEY__",
-  "confirmacao": "Olá! Recebemos sua inscrição no Agnus Inside.\n\nAgora nosso time vai analisar a sua marca. Estamos escolhendo 3 empresas para a turma fundadora de 2027, então olhamos cada inscrição com calma.\n\nEm até 2 dias úteis você recebe a nossa resposta. Se a sua marca tiver o perfil da turma, vamos te convidar para o diagnóstico: uma conversa de 45 minutos sobre o momento da sua marca.\n\nEnquanto isso, conheça o nosso trabalho: https://www.instagram.com/agnus_films/\n\nAgnus Films · The Story Company\nBrasília, desde 2020"
+  "confirmacao": "Olá! Recebemos sua inscrição no Agnus Inside.\n\nAgora nosso time vai analisar a sua marca. Estamos escolhendo 3 empresas para a turma fundadora de 2027, então olhamos cada inscrição com calma.\n\nEm até 2 dias úteis você recebe a nossa resposta. Se a sua marca tiver o perfil da turma, vamos te convidar para o diagnóstico: uma conversa de 45 minutos sobre o momento da sua marca.\n\nEnquanto isso, conheça o nosso trabalho: https://www.instagram.com/agnus_films/\n\nAgnus Films · The Story Company\nBrasília, desde 2020",
+  "servidor": "https://agnus-review.agnusfilmsco.workers.dev"
  },
  "dor": {
   "label": "Reconhece?",
