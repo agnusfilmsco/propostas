@@ -193,6 +193,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
 .srail b{position:absolute;left:-2px;top:0;width:6px;height:44px;border-radius:3px;background:var(--or)}
 .sp{margin:0 0 4.2vh;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(26px,3.3vw,52px);line-height:1.18;letter-spacing:-.01em}
 .sp .w{display:inline-block;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sp .ch{display:inline-block;opacity:.18;filter:blur(8px);will-change:opacity,filter}
 .m .scrub{height:240vh}
 .m .sin{margin-left:22px;width:auto;margin-right:22px}
@@ -482,8 +483,8 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
   const chars = [];
   scrub.querySelectorAll('.sp').forEach(p => {
     const words = p.textContent.split(' ');
-    p.setAttribute('aria-label', p.textContent);
-    p.innerHTML = words.map(w => '<span class="w" aria-hidden="true">' + Array.from(w).map(c => '<span class="ch">' + c + '</span>').join('') + '</span>').join(' ');
+    const full = p.textContent;
+    p.innerHTML = '<span class="sr">' + full + '</span>' + words.map(w => '<span class="w" aria-hidden="true">' + Array.from(w).map(c => '<span class="ch">' + c + '</span>').join('') + '</span>').join(' ');
     p.querySelectorAll('.ch').forEach(c => chars.push(c));
   });
   const rail = document.getElementById('srail');
