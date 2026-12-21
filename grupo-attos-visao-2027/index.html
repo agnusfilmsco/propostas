@@ -102,6 +102,21 @@ img,video{display:block;object-fit:cover}
 .m .trace{top:30%}
 .m .tlabel{left:22px}
 
+
+/* sound */
+.snd{position:fixed;right:28px;bottom:24px;z-index:25;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:99px;border:1px solid rgba(242,239,234,.35);background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;transition:background .3s,border-color .3s,opacity .6s}
+.snd:hover{border-color:var(--tx)}
+.snd:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{display:block;width:2px;height:3px;background:var(--tx);border-radius:1px}
+.snd.on{background:rgba(244,58,15,.18);border-color:var(--or)}
+.snd.on .eq i{background:var(--or);animation:eq .9s ease-in-out infinite}
+.snd.on .eq i:nth-child(2){animation-delay:-.3s}.snd.on .eq i:nth-child(3){animation-delay:-.6s}.snd.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.snd.nudge:not(.on){animation:nudge 2.4s ease-in-out 3}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(244,58,15,0)}50%{box-shadow:0 0 0 8px rgba(244,58,15,.25)}}
+.m .snd{right:14px;bottom:14px}
+
 /* 04 accordion */
 .acc{display:flex;gap:20px}
 .acc>div{flex:1 1 0}
@@ -218,6 +233,8 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
   <span class="yr">Visão 2027</span>
 </header>
 <div class="lvl off" id="lvl" aria-hidden="true"><span id="lvlt">Nível 01</span><i></i><i></i><i></i><i></i></div>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Ligar o som"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndt">Ligar o som</span></button>
+<audio id="trilha" src="a/trilha.m4a" loop preload="none"></audio>
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 
 <main>
@@ -236,7 +253,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
     <div class="hx" style="position:absolute;left:56px;bottom:210px;max-width:880px">
       <h1 style="margin:0;font-size:96px;line-height:.95;font-weight:700;letter-spacing:-.035em"><span class="r r3" style="display:inline-block">O que sustenta</span><br><span class="r r4 ser" style="display:inline-block">o legado.</span></h1>
     </div>
-    <button class="btn r r5 bt" type="button" id="playFilm" style="position:absolute;right:56px;bottom:210px"><span aria-hidden="true">▶</span> Ver o filme manifesto</button>
+    <button class="btn r r5 bt" type="button" id="playFilm" style="position:absolute;right:56px;bottom:210px"><span aria-hidden="true">▶</span> Assistir com som</button>
     <div class="r r5 chapw" style="position:absolute;left:56px;right:56px;bottom:56px">
       <div class="lab2" style="display:flex;justify-content:space-between;font-size:13px;color:#C9C4BC;margin-bottom:10px"><span>Capítulos do legado</span><span>Role para subir o prédio</span></div>
       <div class="chap">
@@ -248,7 +265,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
         <b></b>
       </div>
     </div>
-    <div class="hint">Role para começar ↓</div>
+    <div class="hint">Ligue o som e role para começar ↓</div>
   </div>
 </div></div>
 </section>
@@ -442,7 +459,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
 </main>
 
 <dialog id="film" aria-label="Filme manifesto">
-  <div class="dlg"><video id="filmV" src="v/reel.mp4" controls playsinline muted loop></video><button class="x" type="button" id="closeFilm" aria-label="Fechar">×</button></div>
+  <div class="dlg"><video id="filmV" src="v/filme.mp4" controls playsinline preload="none" poster="img/mesa.jpg"></video><button class="x" type="button" id="closeFilm" aria-label="Fechar">×</button></div>
 </dialog>
 
 <script>
@@ -609,13 +626,37 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
     scrollTo({ top: t.offsetTop + extra, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
+
+  // soundtrack toggle (browsers only allow sound after a click)
+  const snd = document.getElementById('snd'), sndt = document.getElementById('sndt'), tr = document.getElementById('trilha');
+  let fadeT = null;
+  function fadeTo(target, done){
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      const v = tr.volume + (target > tr.volume ? 0.05 : -0.05);
+      if ((target > tr.volume && v >= target) || (target <= tr.volume && v <= target)) { tr.volume = Math.max(0, Math.min(1, target)); clearInterval(fadeT); if (done) done(); }
+      else tr.volume = Math.max(0, Math.min(1, v));
+    }, 40);
+  }
+  function setSound(on){
+    snd.classList.toggle('on', on);
+    snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sndt.textContent = on ? 'Som ligado' : 'Ligar o som';
+    snd.setAttribute('aria-label', on ? 'Desligar o som' : 'Ligar o som');
+    if (on) { tr.volume = 0; const pr = tr.play(); if (pr && pr.catch) pr.catch(() => {}); fadeTo(0.8); }
+    else fadeTo(0, () => tr.pause());
+  }
+  snd.addEventListener('click', () => setSound(!snd.classList.contains('on')));
+  setTimeout(() => snd.classList.add('nudge'), 1800);
+
   // manifesto film
   const dlg = document.getElementById('film'), fv = document.getElementById('filmV');
-  document.getElementById('playFilm').addEventListener('click', () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); fv.currentTime = 0; const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {}); });
+  let resumeSnd = false;
+  document.getElementById('playFilm').addEventListener('click', () => { resumeSnd = snd.classList.contains('on'); if (resumeSnd) setSound(false); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); fv.currentTime = 0; fv.muted = false; fv.volume = 1; const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {}); });
   const close = () => { fv.pause(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
   document.getElementById('closeFilm').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => fv.pause());
+  dlg.addEventListener('close', () => { fv.pause(); if (resumeSnd) { resumeSnd = false; setSound(true); } });
 
   layout();
 })();
