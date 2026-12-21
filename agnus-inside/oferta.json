@@ -444,5 +444,91 @@
    "Você não quer participar de nenhuma aprovação."
   ],
   "cta": "Quero uma das 3 vagas"
- }
+ },
+ "prova": {
+  "label": "Quem somos",
+  "titulo": "A Agnus\nem {números.}",
+  "texto": "Produtora audiovisual de Brasília desde 2020. Filmes de marca, conteúdo recorrente, eventos e lançamentos, com direção, câmera e edição no mesmo time.",
+  "numeros": [
+   [
+    643,
+    "+",
+    "projetos produzidos"
+   ],
+   [
+    65,
+    "+",
+    "marcas atendidas"
+   ],
+   [
+    165,
+    "",
+    "filmes no portfólio"
+   ],
+   [
+    6,
+    "",
+    "anos contando histórias"
+   ]
+  ]
+ },
+ "logos": [
+  "media/clientes/adidas.webp",
+  "media/clientes/monster-energy.webp",
+  "media/clientes/montblanc.webp",
+  "media/clientes/boss.webp",
+  "media/clientes/fiat.webp",
+  "media/clientes/caixa.webp",
+  "media/clientes/banco-do-brasil.webp",
+  "media/clientes/brb.webp",
+  "media/clientes/iguatemi-brasilia.webp",
+  "media/clientes/piracanjuba-pro-force.webp",
+  "media/clientes/negroni-week.webp",
+  "media/clientes/baly.webp",
+  "media/clientes/brasol.webp",
+  "media/clientes/bowa.webp",
+  "media/clientes/kc-wear.webp",
+  "media/clientes/oficina-reserva.webp",
+  "media/clientes/tift.webp",
+  "media/clientes/mainline.webp",
+  "media/clientes/casapark.webp",
+  "media/clientes/bali.webp",
+  "media/clientes/carapreta.webp",
+  "media/clientes/paulooctavio.webp",
+  "media/clientes/brl-educacao.webp",
+  "media/clientes/boteco-boa-praca.webp",
+  "media/clientes/nova-research-labs.webp",
+  "media/clientes/yoga-wine.webp",
+  "media/clientes/oca.webp",
+  "media/clientes/doni.webp",
+  "media/clientes/men-zone.webp",
+  "media/clientes/bella-kitchens.webp",
+  "media/clientes/cs.webp",
+  "media/clientes/damasio-drywall.webp",
+  "media/clientes/pb.webp",
+  "media/clientes/unacon-sindical.webp",
+  "media/clientes/sinditamaraty.webp",
+  "media/clientes/sinait.webp",
+  "media/clientes/ultra-academia.webp",
+  "media/clientes/moto-chefe.webp",
+  "media/clientes/aresti.webp",
+  "media/clientes/amplexus.webp",
+  "media/clientes/partage-malls.webp",
+  "media/clientes/tennis.webp",
+  "media/clientes/cagece.webp",
+  "media/clientes/bdw26.webp",
+  "media/clientes/fischgold-benevides.webp",
+  "media/clientes/kore.webp",
+  "media/clientes/fazenda-da-mata.webp",
+  "media/clientes/denise-zuba.webp",
+  "media/clientes/gran-rede.webp",
+  "media/clientes/attos.webp",
+  "media/clientes/reserva-jardim-botanico.webp",
+  "media/clientes/base-incorporacoes.webp",
+  "media/clientes/casa-vitor.webp",
+  "media/clientes/tour-seven.webp",
+  "media/clientes/bal.webp",
+  "media/clientes/aust-capital.webp"
+ ],
+ "logosTitulo": "Marcas que já confiaram a história delas à Agnus"
 }
