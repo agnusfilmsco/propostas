@@ -103,19 +103,17 @@ img,video{display:block;object-fit:cover}
 .m .tlabel{left:22px}
 
 
-/* sound */
-.snd{position:fixed;right:28px;bottom:24px;z-index:25;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:99px;border:1px solid rgba(242,239,234,.35);background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;transition:background .3s,border-color .3s,opacity .6s}
-.snd:hover{border-color:var(--tx)}
-.snd:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
-.eq i{display:block;width:2px;height:3px;background:var(--tx);border-radius:1px}
-.snd.on{background:rgba(244,58,15,.18);border-color:var(--or)}
-.snd.on .eq i{background:var(--or);animation:eq .9s ease-in-out infinite}
-.snd.on .eq i:nth-child(2){animation-delay:-.3s}.snd.on .eq i:nth-child(3){animation-delay:-.6s}.snd.on .eq i:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{height:3px}50%{height:14px}}
-.snd.nudge:not(.on){animation:nudge 2.4s ease-in-out 3}
-@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(244,58,15,0)}50%{box-shadow:0 0 0 8px rgba(244,58,15,.25)}}
-.m .snd{right:14px;bottom:14px}
+
+
+/* per-video sound (as on agnusfilm.com.br) */
+.vs{position:absolute;right:18px;top:18px;z-index:4;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1px solid rgba(242,239,234,.28);background:rgba(18,18,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--tx);font:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.vs::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mu);transition:background .3s,box-shadow .3s}
+.vs:hover{border-color:var(--tx)}
+.vs:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.vs[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+.vs[aria-pressed=true]::before{background:var(--tx);box-shadow:0 0 0 4px rgba(242,239,234,.25);animation:pul 1.2s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 0 0 7px rgba(242,239,234,0)}}
+.hero .top{align-items:center}
 
 /* 04 accordion */
 .acc{display:flex;gap:20px}
@@ -233,8 +231,6 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
   <span class="yr">Visão 2027</span>
 </header>
 <div class="lvl off" id="lvl" aria-hidden="true"><span id="lvlt">Nível 01</span><i></i><i></i><i></i><i></i></div>
-<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Ligar o som"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndt">Ligar o som</span></button>
-<audio id="trilha" src="a/trilha.mp3" loop preload="none"></audio>
 <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 
 <main>
@@ -243,17 +239,18 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
 <section class="pin" id="abertura" data-n="5" data-min="1" aria-label="Abertura">
 <div class="stick"><div class="frame stage">
   <div class="c hero">
-    <video class="fill" src="v/reel.mp4" autoplay muted loop playsinline aria-label="Trechos de filmes AGNUS" style="animation:kb 14s ease-out both"></video>
+    <video class="fill" src="v/s_hero.mp4" autoplay muted loop playsinline aria-label="Trechos de filmes AGNUS" style="animation:kb 14s ease-out both"></video>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.5),rgba(10,10,10,0) 30%,rgba(10,10,10,.15) 55%,rgba(10,10,10,.9))"></div>
     <div class="trace r r2" aria-hidden="true"><div class="tline"></div><div class="tmove" id="tmove"><div class="ttrack"><i style="left:0.00%;width:4.00%"></i><i style="left:7.50%;width:5.50%"></i><i style="left:15.00%;width:1.50%"></i><i style="left:18.50%;width:4.00%"></i><i style="left:24.50%;width:7.00%"></i><i style="left:35.00%;width:1.50%"></i><i style="left:38.50%;width:5.50%"></i><i style="left:50.00%;width:4.00%"></i><i style="left:57.50%;width:5.50%"></i><i style="left:65.00%;width:1.50%"></i><i style="left:68.50%;width:4.00%"></i><i style="left:74.50%;width:7.00%"></i><i style="left:85.00%;width:1.50%"></i><i style="left:88.50%;width:5.50%"></i></div></div><span class="tlabel"><b></b><span id="tword">Tempo</span></span></div>
     <div class="lb t"></div><div class="lb b"></div>
     <div class="top" style="position:absolute;left:28px;right:28px;top:84px;padding:0 28px;display:flex;justify-content:space-between">
       <p class="r r2" style="margin:0;font-size:14px;color:#F2EFEA;text-shadow:0 1px 12px rgba(0,0,0,.5)">Grupo Attos · Direção criativa 2027</p>
+      <button class="vs r r2" type="button" aria-pressed="false" style="position:static">Ativar som</button>
     </div>
     <div class="hx" style="position:absolute;left:56px;bottom:210px;max-width:880px">
       <h1 style="margin:0;font-size:96px;line-height:.95;font-weight:700;letter-spacing:-.035em"><span class="r r3" style="display:inline-block">O que sustenta</span><br><span class="r r4 ser" style="display:inline-block">o legado.</span></h1>
     </div>
-    <button class="btn r r5 bt" type="button" id="playFilm" style="position:absolute;right:56px;bottom:210px"><span aria-hidden="true">▶</span> Assistir com som</button>
+    <button class="btn r r5 bt" type="button" id="playFilm" style="position:absolute;right:56px;bottom:210px"><span aria-hidden="true">▶</span> Ver o filme completo</button>
     <div class="r r5 chapw" style="position:absolute;left:56px;right:56px;bottom:56px">
       <div class="lab2" style="display:flex;justify-content:space-between;font-size:13px;color:#C9C4BC;margin-bottom:10px"><span>Capítulos do legado</span><span>Role para subir o prédio</span></div>
       <div class="chap">
@@ -265,7 +262,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
         <b></b>
       </div>
     </div>
-    <div class="hint">Ligue o som e role para começar ↓</div>
+    <div class="hint">Ative o som e role para começar ↓</div>
   </div>
 </div></div>
 </section>
@@ -326,7 +323,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
       </div>
     </div>
     <div class="g split" style="grid-template-columns:repeat(3,minmax(0,1fr));height:auto">
-      <div class="c hv rs r5 mc"><video class="fill" src="v/materia.mp4" autoplay muted loop playsinline aria-label="Mãos trabalhando madeira e couro"></video><div class="shade"></div><div class="cap"><p class="t">Ofício</p><p class="s">bimestral</p><p class="l ser">Marcenaria, pedra, esquadria. Com nome.</p></div></div>
+      <div class="c hv rs r5 mc"><video class="fill" src="v/s_oficio.mp4" autoplay muted loop playsinline aria-label="Mãos trabalhando madeira e couro"></video><button class="vs" type="button" aria-pressed="false">Ativar som</button><div class="shade"></div><div class="cap"><p class="t">Ofício</p><p class="s">bimestral</p><p class="l ser">Marcenaria, pedra, esquadria. Com nome.</p></div></div>
       <div class="c hv rs r6 mc"><img class="fill" src="img/couro.jpg" alt="Mãos costurando couro"><div class="shade"></div><div class="cap"><p class="t">Quem vende viu</p><p class="s">trimestral</p><p class="l ser">O arquiteto explica cada decisão.</p></div></div>
       <div class="c hv rs r7 mc"><img class="fill" src="img/oficio.jpg" alt="Mãos medindo madeira com régua"><div class="shade"></div><div class="cap"><p class="t">Mãos com nome</p><p class="s">em todas as séries</p><p class="l ser">Quem dá acabamento aparece.</p></div></div>
     </div>
@@ -349,7 +346,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
     </div>
     <div class="g split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;height:auto">
       <div class="c hv rs r5 mc"><img class="fill" src="img/luz-casa.jpg" alt="Criança na luz da manhã"><i class="sweep" style="width:40%;background:linear-gradient(90deg,transparent,rgba(255,226,190,.28),transparent);animation-duration:7s"></i><div class="shade"></div><div class="cap"><p class="t" style="font-size:26px">Dia de luz</p><p class="s">mensal</p><p class="l ser">Um dia por mês para guardar o que passa.</p></div></div>
-      <div class="c hv rs r6 mc"><video class="fill" src="v/lugar.mp4" autoplay muted loop playsinline aria-label="Brasília e o cerrado"></video><div class="shade"></div><div class="cap"><p class="t">Vizinhança</p><p class="s">bimestral</p><p class="l ser">Morar começa antes da porta.</p></div></div>
+      <div class="c hv rs r6 mc"><video class="fill" src="v/s_vizinhanca.mp4" autoplay muted loop playsinline aria-label="Vinhedo, deck e taça ao fim de tarde"></video><button class="vs" type="button" aria-pressed="false">Ativar som</button><div class="shade"></div><div class="cap"><p class="t">Vizinhança</p><p class="s">bimestral</p><p class="l ser">Morar começa antes da porta.</p></div></div>
     </div>
   </div>
 </div></div>
@@ -360,7 +357,7 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
 <div class="stick"><div class="frame stage under">
   <div class="g" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) 64px;gap:20px">
     <div class="c hv rs r1 mc" style="grid-row:span 2">
-      <video class="fill" src="v/mesa.mp4" autoplay muted loop playsinline aria-label="Jantar em um decorado"></video>
+      <video class="fill" src="v/s_mesa.mp4" autoplay muted loop playsinline aria-label="Jantar em um decorado"></video><button class="vs" type="button" aria-pressed="false">Ativar som</button>
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35),transparent 30%,transparent 50%,rgba(10,10,10,.92))"></div>
       <p style="position:absolute;left:32px;top:28px;margin:0;font-size:13px;color:#E8E2DA">Nível 04 · Vista · trimestral</p>
       <div style="position:absolute;left:32px;right:32px;bottom:30px"><p class="h56" style="margin:0;font-size:56px;line-height:.95;font-weight:700;letter-spacing:-.03em">Mesa Attos</p><p class="r r2 ser" style="margin:10px 0 0;font-size:22px">Algumas conversas só acontecem em volta de uma mesa.</p></div>
@@ -441,8 +438,8 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
 <section class="pin" id="fim" data-n="4" data-min="0" data-kind="fim" aria-label="Fechamento">
 <div class="stick"><div class="frame stage">
   <div class="c rise" id="rise">
-    <video class="fill" src="v/reel.mp4" autoplay muted loop playsinline aria-label="Trechos de filmes AGNUS"></video>
-    <div class="veil"></div>
+    <video class="fill" src="v/s_hero.mp4" autoplay muted loop playsinline aria-label="Trechos de filmes AGNUS"></video>
+    <div class="veil"></div><button class="vs" style="z-index:3" type="button" aria-pressed="false">Ativar som</button>
     <div class="ctr" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px">
       <p class="r r1" style="margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em">Acreditamos no que é</p>
       <p class="r r2 ser big" style="margin:0;font-size:150px;line-height:1;letter-spacing:-.02em">singular.</p>
@@ -627,36 +624,29 @@ dialog::backdrop{background:rgba(5,5,5,.92)}
   }));
 
 
-  // soundtrack toggle (browsers only allow sound after a click)
-  const snd = document.getElementById('snd'), sndt = document.getElementById('sndt'), tr = document.getElementById('trilha');
-  let fadeT = null;
-  function fadeTo(target, done){
-    clearInterval(fadeT);
-    fadeT = setInterval(() => {
-      const v = tr.volume + (target > tr.volume ? 0.05 : -0.05);
-      if ((target > tr.volume && v >= target) || (target <= tr.volume && v <= target)) { tr.volume = Math.max(0, Math.min(1, target)); clearInterval(fadeT); if (done) done(); }
-      else tr.volume = Math.max(0, Math.min(1, v));
-    }, 40);
-  }
-  function setSound(on){
-    snd.classList.toggle('on', on);
-    snd.setAttribute('aria-pressed', on ? 'true' : 'false');
-    sndt.textContent = on ? 'Som ligado' : 'Ligar o som';
-    snd.setAttribute('aria-label', on ? 'Desligar o som' : 'Ligar o som');
-    if (on) { tr.volume = 0; const pr = tr.play(); if (pr && pr.catch) pr.catch(() => {}); fadeTo(0.8); }
-    else fadeTo(0, () => tr.pause());
-  }
-  snd.addEventListener('click', () => setSound(!snd.classList.contains('on')));
-  setTimeout(() => snd.classList.add('nudge'), 1800);
+
+  // per-video sound: one video speaks at a time
+  const vbtns = Array.from(document.querySelectorAll('.vs'));
+  const vidOf = b => b.closest('.c').querySelector('video');
+  function muteAll(){ vbtns.forEach(b => { const v = vidOf(b); v.muted = true; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Ativar som'; }); }
+  vbtns.forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const v = vidOf(b), turnOn = b.getAttribute('aria-pressed') !== 'true';
+    muteAll();
+    if (turnOn) {
+      v.muted = false; v.volume = 1; v.currentTime = 0;
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+      vbtns.filter(x => vidOf(x) === v).forEach(x => { x.setAttribute('aria-pressed', 'true'); x.textContent = 'Som ligado'; });
+    }
+  }));
 
   // manifesto film
   const dlg = document.getElementById('film'), fv = document.getElementById('filmV');
-  let resumeSnd = false;
-  document.getElementById('playFilm').addEventListener('click', () => { resumeSnd = snd.classList.contains('on'); if (resumeSnd) setSound(false); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); fv.currentTime = 0; fv.muted = false; fv.volume = 1; const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {}); });
+  document.getElementById('playFilm').addEventListener('click', () => { muteAll(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); fv.currentTime = 0; fv.muted = false; fv.volume = 1; const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {}); });
   const close = () => { fv.pause(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
   document.getElementById('closeFilm').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { fv.pause(); if (resumeSnd) { resumeSnd = false; setSound(true); } });
+  dlg.addEventListener('close', () => fv.pause());
 
   layout();
 })();
