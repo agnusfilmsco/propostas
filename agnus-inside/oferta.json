@@ -1,11 +1,11 @@
 {
- "nav": "Turma fundadora · 2027",
+ "nav": "Estúdio criativo · Turma fundadora 2027",
  "reel": {
   "src": "../grupo-attos-2026599/media/demoreel-campanhas-2026.mp4",
   "poster": "../grupo-attos-2026599/media/demoreel-capa.jpg"
  },
- "kicker": "Comunicação completa · 3 vagas",
- "sub": "Sua marca com um time audiovisual\ninteiro pensando por ela.",
+ "kicker": "Não somos agência · 3 vagas",
+ "sub": "O estúdio que assume 100% da comunicação\nda sua marca. Da ideia ao post.",
  "specs": [
   [
    "Vagas",
@@ -57,43 +57,49 @@
   ]
  },
  "strips": [
-  "3 vagas · turma fundadora",
-  "Estratégia · produção · publicação",
-  "Brasília · 2027 · agnusfilm.com.br"
+  "Direção criativa · narrativa · redes",
+  "Produção de cinema · campanhas · social media",
+  "3 vagas · turma fundadora 2027"
  ],
- "manifesto": "Você não abriu sua empresa para pensar em post. Enquanto você cuida do *negócio, um time inteiro pensa, grava, edita e publica a comunicação da sua marca. Você *aprova. A gente faz *acontecer.",
+ "manifesto": "Sua marca não precisa de mais um post. Precisa de uma *história. Alguém que pense a *narrativa, desenhe como ela aparece nas redes, grave, publique e meça. Um só estúdio, do roteiro ao *resultado.",
  "metodo": {
-  "titulo": "Por quê.\nComo.\n{Para onde.}",
+  "titulo": "Da ideia\nao {resultado.}",
   "itens": [
    [
     "01",
-    "Diagnóstico",
+    "Direção criativa",
     "Por quê",
-    "Imersão no seu negócio, no seu público e no seu momento. Entendemos onde a comunicação trava hoje."
+    "Imersão no seu negócio, no seu público e no seu momento. Definimos o conceito, o tom e a estética da marca."
    ],
    [
     "02",
-    "Estratégia",
-    "Para onde",
-    "Objetivo do ciclo, conceito, referências visuais e calendário. Metas claras, acompanhadas toda semana."
+    "Narrativa",
+    "O que contar",
+    "A história central da sua marca: o que ela defende, quem são os personagens e os pilares de conteúdo."
    ],
    [
     "03",
-    "Produção",
-    "Como",
-    "Meia diária de foto e vídeo por mês com equipe, luz e direção, mais o que você grava no dia a dia."
+    "Idealização das redes",
+    "Onde e como",
+    "Como cada rede vai parecer: linha editorial, quadros, formatos, grade visual e o calendário do mês."
    ],
    [
     "04",
-    "Publicação",
+    "Produção",
     "Como",
-    "Edição, legenda, capa, melhor dia e horário. Você aprova, a gente publica."
+    "Gravação com equipe, luz e direção todo mês, somada ao que você grava no dia a dia."
    ],
    [
     "05",
-    "Resultado",
+    "Campanhas e recorrência",
+    "Quando",
+    "Conteúdo toda semana e campanhas nos momentos que vendem: lançamentos, datas e eventos da sua marca."
+   ],
+   [
+    "06",
+    "Social media e resultado",
     "Para onde",
-    "Relatório toda semana e reunião de resultado todo mês, com ajuste de rota quando precisar."
+    "Publicação, legenda, capa e horário certo. Relatório toda semana e reunião de resultado todo mês."
    ]
   ]
  },
@@ -101,8 +107,8 @@
   "titulo": "O que entra",
   "itens": [
    [
-    "Diagnóstico\ne estratégia",
-    "Imersão total no universo da sua marca. Saímos com objetivo, conceito, referências e o calendário de cada mês."
+    "Direção criativa\ne narrativa",
+    "Imersão total no universo da sua marca. Saímos com conceito, narrativa, linha editorial e o calendário de cada mês."
    ],
    [
     "Produção\naudiovisual",
@@ -161,7 +167,7 @@
    ],
    [
     "Condição de fundador",
-    "Valor especial nos 3 primeiros meses, definido depois do diagnóstico."
+    "Valor especial nos 3 primeiros meses, definido depois do diagnóstico. Depois da turma fundadora, o Inside abre com valor cheio."
    ],
    [
     "Contrapartida",
@@ -256,6 +262,10 @@
  "privacidade": "Seus dados ficam só com a Agnus e são usados apenas para falar com você sobre esta inscrição.",
  "perguntas": [
   [
+   "Vocês são uma agência?",
+   "Não. Somos um estúdio criativo audiovisual. A diferença: quem pensa a sua comunicação é o mesmo time que dirige, grava e edita."
+  ],
+  [
    "Quanto tempo vou gastar por mês?",
    "Cerca de 2 horas: a reunião de estratégia, a aprovação do calendário e a manhã de gravação, que pode ter você ou alguém do seu time."
   ],
@@ -278,13 +288,159 @@
   [
    "Quem é a Agnus?",
    "Uma produtora audiovisual de Brasília, desde 2020. The Story Company: filmes, marcas e memórias."
+  ],
+  [
+   "Quando começo a ver conteúdo?",
+   "Os primeiros conteúdos saem ainda no primeiro mês, depois do diagnóstico e da primeira gravação."
   ]
  ],
- "fim": "Sua marca<br>merece um time<br><span class=\"o\">inteiro.</span>",
+ "fim": "Sua marca<br>merece uma<br><span class=\"o\">história.</span>",
  "envio": {
   "origem": "agnus-inside",
   "email": "agnusfilmsco@gmail.com",
   "supabaseUrl": "https://qidcvwfwjcihfuwoallh.supabase.co",
   "supabaseKey": "__SB_KEY__"
+ },
+ "dor": {
+  "label": "Reconhece?",
+  "titulo": "Sua empresa\ncresceu.\nA comunicação\n{não.}",
+  "itens": [
+   "As redes não mostram o tamanho real da sua empresa.",
+   "Cada mês é um improviso: posta quando sobra tempo.",
+   "Um freelancer grava, outro edita, outro posta. E ninguém pensa o todo.",
+   "O vídeo ficou bonito, mas não trouxe nenhum cliente.",
+   "Você contratou agência e recebeu post de data comemorativa.",
+   "No fim, quem cobra, corrige e aprova tudo é você."
+  ],
+  "fecho": "O problema não é falta de conteúdo.\nÉ falta de {direção.}"
+ },
+ "comparativo": {
+  "label": "Os caminhos",
+  "titulo": "Você já tentou\nalgum {desses.}",
+  "texto": "Cada caminho resolve uma parte. O Inside junta todas no mesmo time.",
+  "colunas": [
+   "Fazer sozinho",
+   "Freelancers",
+   "Agência tradicional",
+   "Agnus Inside"
+  ],
+  "linhas": [
+   [
+    "Direção criativa e narrativa",
+    "✕",
+    "✕",
+    "Às vezes",
+    "✓ No centro de tudo"
+   ],
+   [
+    "Produção com equipe de cinema",
+    "Celular, no improviso",
+    "Depende de quem",
+    "Costuma terceirizar",
+    "✓ Time próprio desde 2020"
+   ],
+   [
+    "Estratégia das redes",
+    "✕",
+    "✕",
+    "✓",
+    "✓ Pensada junto com a produção"
+   ],
+   [
+    "Conteúdo toda semana",
+    "Quando sobra tempo",
+    "Cada um faz uma parte",
+    "✓",
+    "✓ Gravado, editado e publicado"
+   ],
+   [
+    "Campanhas",
+    "✕",
+    "Avulsas",
+    "✓",
+    "✓ Com a mesma narrativa"
+   ],
+   [
+    "Quem responde pelo resultado",
+    "Você",
+    "Ninguém",
+    "A agência",
+    "✓ Um só time, com relatório semanal"
+   ],
+   [
+    "Seu tempo por mês",
+    "Dezenas de horas",
+    "Coordenando todo mundo",
+    "Briefings e reuniões",
+    "✓ Cerca de 2 horas"
+   ]
+  ]
+ },
+ "timeInterno": {
+  "label": "A conta",
+  "titulo": "Para ter isso dentro\nde casa, você precisaria\n{contratar:}",
+  "funcoes": [
+   "Diretor criativo",
+   "Roteirista",
+   "Filmmaker",
+   "Fotógrafo",
+   "Editor de vídeo",
+   "Designer",
+   "Social media",
+   "Gestor de tráfego"
+  ],
+  "igual": "um contrato só",
+  "texto": "Oito funções, encargos, equipamento de cinema e alguém para coordenar tudo. No Inside, isso vem com um time que já trabalha junto, num contrato só."
+ },
+ "objecoes": {
+  "label": "Você deve estar pensando",
+  "titulo": "Talvez você\nesteja {pensando…}",
+  "itens": [
+   [
+    "Isso deve ser caro.",
+    "Compare com o que você já gasta: quem grava, quem edita, quem posta, e o seu tempo coordenando todo mundo. No Inside é um time inteiro num contrato só, e a turma fundadora entra com condição de fundador."
+   ],
+   [
+    "Já tenho social media.",
+    "Ótimo. Social media executa. O que costuma faltar é direção criativa e produção de verdade. A gente assume tudo ou soma com quem já está com você."
+   ],
+   [
+    "Não tenho tempo para isso.",
+    "É exatamente para isso. Seu papel são cerca de 2 horas por mês: aprovar a estratégia e o calendário, e estar na gravação quando fizer sentido."
+   ],
+   [
+    "Já contratei agência e não deu certo.",
+    "Agência costuma terceirizar a produção e entregar post genérico. Aqui quem pensa é quem grava: direção, câmera e edição no mesmo time."
+   ],
+   [
+    "Minha empresa é pequena para isso.",
+    "O Inside é para marcas que já vendem e querem uma comunicação do tamanho do negócio. Se ainda não for o momento, a gente te fala com sinceridade na conversa."
+   ],
+   [
+    "Vídeo bonito não vende.",
+    "Concordamos. Por isso cada vídeo nasce de uma estratégia com objetivo claro, e o resultado é acompanhado toda semana."
+   ],
+   [
+    "E se não funcionar?",
+    "O ciclo começa com metas definidas, tem relatório toda semana e ajuste de rota todo mês. Você acompanha tudo, sem caixa-preta."
+   ]
+  ]
+ },
+ "paraQuem": {
+  "label": "Antes de se inscrever",
+  "titulo": "Para quem {é.}\nPara quem não é.",
+  "e": [
+   "Sua empresa já vende e quer ser vista do tamanho que é.",
+   "Você quer sair da operação da comunicação, sem perder o controle.",
+   "Sua marca valoriza estética e história, não só volume.",
+   "Você topa um ciclo de 3 meses para construir de verdade."
+  ],
+  "nao": [
+   "Você procura post barato, por unidade.",
+   "Você precisa só de um vídeo avulso. Para isso, a Agnus Films faz projetos.",
+   "Você espera resultado em uma semana.",
+   "Você não quer participar de nenhuma aprovação."
+  ],
+  "cta": "Quero uma das 3 vagas"
  }
 }
