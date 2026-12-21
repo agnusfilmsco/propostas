@@ -237,6 +237,26 @@ body.locked #inside{max-height:none;overflow:visible}body.locked #inside::after{
 .box li{padding:11px 0;border-top:1px solid var(--line);color:#d6d1ca;font-size:15px}.box li:first-child{border-top:0}
 .box li b{color:var(--ink)}
 
+
+/* SWITCH */
+.sw2{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 16px;border-radius:16px;background:#0c0c0c;color:var(--ink);cursor:pointer;user-select:none;transition:background .3s}
+.sw2 input{position:absolute;opacity:0;pointer-events:none}
+.sw2 .trk{flex:none;width:58px;height:32px;border-radius:999px;background:#2a2a2a;position:relative;transition:background .3s}
+.sw2 .trk i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.sw2 input:checked+.trk{background:var(--o)}.sw2 input:checked+.trk i{transform:translateX(26px);background:#0c0c0c}
+.sw2 input:focus-visible+.trk{outline:2px solid var(--ink);outline-offset:3px}
+.sw2 .lb b{display:block;font-size:16px;letter-spacing:-.01em}.sw2 .lb small{display:block;font-family:var(--m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.sw2:hover{background:#151515}
+/* RESPOSTA */
+.resp{margin-top:40px;border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.resp .full{grid-column:1/-1}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.opt{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-size:18px;letter-spacing:-.02em}.opt span{display:block;color:var(--dim);font-size:13px;margin-top:6px}
+.opt:hover{transform:translateY(-3px);border-color:var(--o)}
+.opt:has(input:checked){background:var(--o);border-color:var(--o);color:#0c0c0c}.opt:has(input:checked) span{color:#0c0c0c}
+@media (max-width:860px){.resp{grid-template-columns:1fr;padding:22px 18px}.opts{grid-template-columns:1fr}}
 /* PROVA */
 .bign{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
 .bn{border-top:2px solid var(--o);padding-top:18px}
@@ -321,7 +341,7 @@ document.getElementById("app").innerHTML = `
 <header class="hero c">
   <video src="${D.reel.src}" poster="${D.reel.poster}" muted loop playsinline autoplay preload="auto"></video>
   <div class="w"><div>
-    <div class="kick mono"><span class="sq"></span><span class="br">Proposta${EMP?" · "+esc(EMP):""}</span></div>
+    <div class="kick mono"><span class="sq"></span><span class="br">Proposta · ${EMP?esc(EMP):"Agnus Inside"}</span></div>
     <h1>Agnus<br>Inside${ast}</h1>
     <p class="sub">${br(EMP?D.subEmpresa.replace("{EMP}",EMP):D.sub)}</p>
   </div></div>
@@ -370,7 +390,7 @@ document.getElementById("app").innerHTML = `
         <div class="was" id="pw"></div>
         <div class="lines" id="pl"></div>
         <div class="pay" id="pay"></div>
-        <label class="tog"><input type="checkbox" id="trf"${Q.get("t")==="1"?" checked":""}> Incluir tráfego pago (Instagram e Google)</label>
+        <label class="sw2"><input type="checkbox" id="trf"${Q.get("t")==="1"?" checked":""}><span class="trk"><i></i></span><span class="lb"><b>Tráfego pago</b><small>Instagram e Google · <span id="trfv"></span></small></span></label>
       </div>
       <div class="box rv" style="--d:.08s"><span class="mono br" style="color:var(--o)">Condições</span>
         <ul>${D.investimento.condicoes.map(([k,v])=>`<li><b>${esc(k)}.</b> ${esc(v)}</li>`).join("")}</ul>
@@ -378,6 +398,14 @@ document.getElementById("app").innerHTML = `
     </div>`,"investimento")}
   ${sec("Próximos passos",`<h2 class="mid rv">${br(D.passos.titulo)}</h2>
     <div class="nums">${D.passos.itens.map(([n,t,d])=>`<div class="num"><span class="n">${esc(n)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>`)}
+  ${sec(D.resposta.label,`<h2 class="big rv">${br(D.resposta.titulo)}</h2><p class="lead rv">${esc(D.resposta.texto)}</p>
+    <form class="resp rv" id="resp" novalidate>
+      <div class="full"><div class="opts">${D.resposta.opcoes.map(([v,t,s],i)=>`<label class="opt"><input type="radio" name="decisao" value="${esc(t)}"${i===0?" checked":""}><b>${esc(t)}</b><span>${esc(s)}</span></label>`).join("")}</div></div>
+      <div class="fld"><label for="r_nome">Seu nome *</label><input id="r_nome" name="nome" required></div>
+      <div class="fld"><label for="r_emp">Empresa *</label><input id="r_emp" name="empresa" required value="${esc(EMP)}"></div>
+      <div class="fld full"><label for="r_msg">Quer deixar um recado?</label><textarea id="r_msg" name="msg" placeholder="Opcional"></textarea></div>
+      <div class="full"><button class="btn" type="submit">${esc(D.resposta.botao)} →</button><p class="msg" id="rmsg"></p></div>
+    </form>`,"resposta")}
   <section class="end"><div class="w"><h2 class="rv">${D.fim}</h2></div></section>
   <footer><div class="w"><div>${LOGO}<p class="mono" style="margin-top:12px">The Story Company · Brasília, desde 2020</p></div><div class="mono" style="text-align:right">Agnus Inside ${ast}<br><a href="https://www.instagram.com/agnus_films/" target="_blank" rel="noopener" style="color:var(--o)">@agnus_films</a></div></div></footer>
 </main>`;
@@ -386,6 +414,7 @@ function calc(){ const tr=document.getElementById("trf").checked, M=P.meses;
   const fm=FM+(tr?P.trafego.fundadorMensal:0), fe=FE+(tr?P.trafego.fundadorEntrada:0);
   const cm=P.cheio.mensal+(tr?P.trafego.cheioMensal:0), ce=P.cheio.entrada+(tr?P.trafego.cheioEntrada:0);
   const ft=fm*M+fe, ct=cm*M+ce;
+  document.getElementById("trfv").textContent="+ "+brl(P.trafego.fundadorMensal)+" / mês";
   document.getElementById("pm").innerHTML=`${brl(fm)} <small>/ mês</small>`;
   document.getElementById("pw").innerHTML=`Valor cheio: <s>${brl(cm)} / mês</s> · ${Math.round((1-ft/ct)*100)}% de desconto de fundador`;
   document.getElementById("pl").innerHTML=`<div><span>Mensalidade × ${M} meses</span><span>${brl(fm*M)}</span></div><div><span>Entrada (diagnóstico, conceito e narrativa)</span><span>${brl(fe)}</span></div><div class="tot"><span>Total do ciclo</span><span>${brl(ft)}</span></div><div><span>No valor cheio</span><span><s>${brl(ct)}</s></span></div>`;
@@ -399,6 +428,16 @@ const alvos = document.querySelectorAll(".rv,.strip,.num,.row,.sw,#tickets,#role
 if(PDF || !("IntersectionObserver" in window)) alvos.forEach(el=>el.classList.add("in"));
 else { const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("in",e.isIntersecting)),{threshold:.2,rootMargin:"0px 0px -6% 0px"}); alvos.forEach(el=>io.observe(el)); }
 
+
+/* resposta do cliente */
+document.getElementById("resp").addEventListener("submit", async e=>{ e.preventDefault(); const f=e.target, msg=document.getElementById("rmsg");
+  const nome=f.nome.value.trim(), emp=f.empresa.value.trim(); if(!nome||!emp){ msg.textContent="Preencha nome e empresa."; return; }
+  const tr=document.getElementById("trf").checked, dec=f.decisao.value;
+  const dados={_subject:`Agnus Inside · resposta da proposta · ${emp} · ${dec}`,_template:"table",_captcha:"false","Decisão":dec,"Nome":nome,"Empresa":emp,"Recado":f.msg.value.trim(),"Tráfego pago":tr?"Sim":"Não","Mensalidade":document.getElementById("pm").textContent,"Página":location.href};
+  const b=f.querySelector("button"); b.disabled=true; msg.textContent="Enviando…"; let ok=false;
+  try{ const r=await fetch("https://formsubmit.co/ajax/"+D.email,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(dados)}); ok=r.ok; }catch(_){}
+  if(!ok){ location.href="mailto:"+D.email+"?subject="+encodeURIComponent(dados._subject)+"&body="+encodeURIComponent(Object.entries(dados).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n")); ok=true; }
+  f.innerHTML=`<div class="full ok"><b style="font-size:30px">${br(D.resposta.sucesso)}</b><p>${esc(D.resposta.sucessoSub)}</p></div>`; });
 /* números contando, anel do mês */
 (function(){ const els=[...document.querySelectorAll(".bn b"),document.getElementById("ring"),document.getElementById("ringw")];
   const run=b=>{ if(!b.dataset.n) return; const n=+b.dataset.n, p=b.dataset.p, t0=performance.now();

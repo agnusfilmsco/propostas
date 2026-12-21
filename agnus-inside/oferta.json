@@ -305,22 +305,22 @@
   "servidor": "https://agnus-review.agnusfilmsco.workers.dev"
  },
  "dor": {
-  "label": "Reconhece?",
-  "titulo": "Sua empresa\ncresceu.\nA comunicação\n{não.}",
+  "label": "Onde a gente ajuda",
+  "titulo": "Sua empresa\ncresceu.\nA gente ajuda\na comunicação\n{a acompanhar.}",
   "itens": [
-   "As redes não mostram o tamanho real da sua empresa.",
-   "Cada mês é um improviso: posta quando sobra tempo.",
-   "Um freelancer grava, outro edita, outro posta. E ninguém pensa o todo.",
-   "O vídeo ficou bonito, mas não trouxe nenhum cliente.",
-   "Você contratou agência e recebeu post de data comemorativa.",
-   "No fim, quem cobra, corrige e aprova tudo é você."
+   "Falta tempo para pensar a comunicação com a calma que ela merece.",
+   "O conteúdo depende de quem está livre naquela semana.",
+   "Gravação, edição e publicação ficam com pessoas diferentes.",
+   "As redes ainda não mostram tudo o que a sua empresa entrega.",
+   "As campanhas saem quando dá, e não quando o negócio precisa.",
+   "Você quer delegar, sem abrir mão do padrão da marca."
   ],
-  "fecho": "O problema não é falta de conteúdo.\nÉ falta de {direção.}"
+  "fecho": "A sua marca já tem a história.\nA gente cuida de contá-la,\ncom {direção}, todo mês."
  },
  "comparativo": {
   "label": "Os caminhos",
-  "titulo": "Você já tentou\nalgum {desses.}",
-  "texto": "Cada caminho resolve uma parte. O Inside junta todas no mesmo time.",
+  "titulo": "Cada caminho\ntem o seu {momento.}",
+  "texto": "Cada um resolve uma parte. O Inside reúne todas no mesmo time, para a sua marca crescer com consistência.",
   "colunas": [
    "Fazer sozinho",
    "Freelancers",
@@ -366,7 +366,7 @@
    [
     "Quem responde pelo resultado",
     "Você",
-    "Ninguém",
+    "Cada um pela sua parte",
     "A agência",
     "✓ Um só time, com relatório semanal"
    ],
@@ -412,8 +412,8 @@
     "É exatamente para isso. Seu papel são cerca de 2 horas por mês: aprovar a estratégia e o calendário, e estar na gravação quando fizer sentido."
    ],
    [
-    "Já contratei agência e não deu certo.",
-    "Agência costuma terceirizar a produção e entregar post genérico. Aqui quem pensa é quem grava: direção, câmera e edição no mesmo time."
+    "Já tive uma experiência que não funcionou.",
+    "Acontece. Por isso aqui quem pensa é quem grava: direção, câmera e edição no mesmo time, com metas combinadas no início e relatório toda semana."
    ],
    [
     "Minha empresa é pequena para isso.",
@@ -439,10 +439,10 @@
    "Você topa um ciclo de 3 meses para construir de verdade."
   ],
   "nao": [
-   "Você procura post barato, por unidade.",
-   "Você precisa só de um vídeo avulso. Para isso, a Agnus Films faz projetos.",
+   "Você precisa de posts avulsos, por unidade.",
+   "Você precisa só de um vídeo pontual. Para isso, a Agnus Films faz projetos.",
    "Você espera resultado em uma semana.",
-   "Você não quer participar de nenhuma aprovação."
+   "Você prefere não acompanhar as aprovações."
   ],
   "cta": "Quero uma das 3 vagas"
  },
