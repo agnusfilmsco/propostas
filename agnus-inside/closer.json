@@ -1,0 +1,132 @@
+{
+ "nav": "Proposta · Agnus Inside",
+ "sub": "Um time inteiro cuidando da comunicação da sua marca, da ideia ao post.",
+ "subEmpresa": "Proposta para {EMP}: um time inteiro cuidando da comunicação da sua marca, da ideia ao post.",
+ "entregas": {
+  "label": "O que você recebe",
+  "titulo": "Todo mês,\nsem você {correr atrás.}",
+  "itens": [
+   [
+    "8–12",
+    "vídeos editados",
+    "Com legenda, capa e trilha, prontos para Reels, TikTok e YouTube."
+   ],
+   [
+    "~4",
+    "carrosséis",
+    "Criados a partir das fotos da gravação e da linha editorial."
+   ],
+   [
+    "1",
+    "manhã de gravação",
+    "Filmmaker e fotógrafo com luz e direção, mais o que você grava no dia a dia."
+   ],
+   [
+    "4+1",
+    "relatórios",
+    "Um por semana e um de resultado no fim do mês."
+   ],
+   [
+    "2",
+    "reuniões de estratégia",
+    "No início do mês para planejar, no fim para ajustar a rota."
+   ],
+   [
+    "100%",
+    "das publicações",
+    "Calendário, legenda, capa, melhor dia e horário. Você só aprova."
+   ]
+  ]
+ },
+ "ciclo": {
+  "label": "Os 3 meses",
+  "titulo": "Fundação.\nRitmo.\n{Tração.}",
+  "itens": [
+   [
+    "Mês 1",
+    "Fundação",
+    "Diagnóstico e base",
+    "Imersão, conceito, narrativa e idealização das redes. Primeira gravação e primeiros conteúdos no ar."
+   ],
+   [
+    "Mês 2",
+    "Ritmo",
+    "Recorrência",
+    "Conteúdo toda semana, primeira campanha e ajustes guiados pelos relatórios."
+   ],
+   [
+    "Mês 3",
+    "Tração",
+    "Escala",
+    "Mais do que funcionou, case com números e o plano dos próximos 3 meses."
+   ]
+  ]
+ },
+ "investimento": {
+  "titulo": "O seu\n{investimento.}",
+  "condicoes": [
+   [
+    "Ciclo",
+    "3 meses. O tempo para a estratégia ganhar tração e virar resultado."
+   ],
+   [
+    "Pagamento",
+    "Entrada na assinatura do contrato. Mensalidade no início de cada mês do ciclo."
+   ],
+   [
+    "Impostos",
+    "Já inclusos."
+   ],
+   [
+    "Tráfego pago",
+    "Opcional. A verba dos anúncios é paga direto às plataformas, à parte."
+   ],
+   [
+    "Contrapartida de fundador",
+    "Sua marca vira case da Agnus, com números abertos e um depoimento no fim do ciclo."
+   ],
+   [
+    "Validade",
+    "Condição de fundador válida para as 3 vagas da turma de 2027."
+   ]
+  ]
+ },
+ "preco": {
+  "meses": 3,
+  "fundador": {
+   "mensal": 3200,
+   "entrada": 900
+  },
+  "cheio": {
+   "mensal": 6400,
+   "entrada": 1750
+  },
+  "trafego": {
+   "fundadorMensal": 350,
+   "fundadorEntrada": 250,
+   "cheioMensal": 650,
+   "cheioEntrada": 500
+  }
+ },
+ "passos": {
+  "titulo": "Se fizer sentido,\na gente começa {assim:}",
+  "itens": [
+   [
+    "01",
+    "Sim",
+    "Você confirma aqui mesmo, na reunião."
+   ],
+   [
+    "02",
+    "Contrato",
+    "Enviamos o contrato no mesmo dia. A vaga fica reservada com a entrada."
+   ],
+   [
+    "03",
+    "Kickoff",
+    "Em até 7 dias: imersão completa e a primeira gravação na agenda."
+   ]
+  ]
+ },
+ "fim": "Vamos contar<br>a história da<br><span class=\"o\">sua marca?</span>"
+}

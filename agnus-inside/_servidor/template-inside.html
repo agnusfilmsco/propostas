@@ -359,9 +359,10 @@ async function enviar(etapa, dados){
   if(F.supabaseKey && F.supabaseKey.indexOf("__")<0){ try{
     const r=await fetch(F.supabaseUrl+"/rest/v1/rpc/le_inscrever",{method:"POST",headers:Object.assign({"apikey":F.supabaseKey,"Content-Type":"application/json"},F.supabaseKey.startsWith("eyJ")?{"Authorization":"Bearer "+F.supabaseKey}:{}),body:JSON.stringify({origem,dados})});
     ok=r.ok; }catch(_){} }
-  if(!ok){ try{
-    const r=await fetch("https://formsubmit.co/ajax/"+F.email,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:`Agnus Inside · etapa ${etapa} · ${dados.Empresa||""}`,_template:"table",_captcha:"false",Etapa:etapa},dados))});
-    ok=r.ok; }catch(_){} }
+  const em=(dados["Seu e-mail"]||dados["E-mail"]||"").trim(), conf=(etapa===2&&em&&F.confirmacao)?{email:em,_replyto:em,_autoresponse:F.confirmacao}:{};
+  if(!ok||etapa===2){ try{
+    const r=await fetch("https://formsubmit.co/ajax/"+F.email,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:`Agnus Inside · etapa ${etapa} · ${dados.Empresa||""}`,_template:"table",_captcha:"false",Etapa:etapa},dados,conf))});
+    ok=ok||r.ok; }catch(_){} }
   if(!ok && etapa===2){ location.href="mailto:"+F.email+"?subject="+encodeURIComponent("Agnus Inside · inscrição")+"&body="+encodeURIComponent(Object.entries(dados).map(([k,v])=>k+": "+v).join("\n")); ok=true; }
   return ok;
 }
