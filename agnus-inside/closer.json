@@ -90,24 +90,27 @@
     "Condição de fundador válida para as 3 vagas da turma de 2027."
    ]
   ],
-  "parcelas": "Como fica o pagamento"
+  "parcelas": "Como fica o pagamento",
+  "aberto": "Vamos definir juntos, nesta conversa."
  },
  "preco": {
   "meses": 3,
   "fundador": {
-   "mensal": 3200,
-   "entrada": 900
+   "mensal": 4000,
+   "entrada": 1100
   },
   "cheio": {
    "mensal": 6400,
    "entrada": 1750
   },
   "trafego": {
-   "fundadorMensal": 350,
-   "fundadorEntrada": 250,
+   "fundadorMensal": 400,
+   "fundadorEntrada": 300,
    "cheioMensal": 650,
-   "cheioEntrada": 500
-  }
+   "cheioEntrada": 500,
+   "verba": 1500
+  },
+  "entradaProporcao": 0.26835
  },
  "passos": {
   "titulo": "Se fizer sentido,\na gente começa {assim:}",
